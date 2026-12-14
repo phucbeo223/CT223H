@@ -1,0 +1,75 @@
+{
+  "condition": "after",
+  "models": [
+    "convnextv2_tiny",
+    "efficientnet_b0",
+    "mobilenetv4_conv_small",
+    "vit_b_16",
+    "resnet50",
+    "yolo26n_cls",
+    "mobilenet_v3_small",
+    "yolov8n_cls"
+  ],
+  "test_images_each": 990,
+  "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03",
+  "all_models_same_test_membership": true,
+  "excluded": "90/10 test splits, non-990 test splits, smoke runs, YOLO11, EfficientNetV2-L",
+  "sources": [
+    {
+      "model": "ConvNeXt V2-Tiny",
+      "predictions": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\convnextv2_tiny\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\convnextv2_tiny\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\PICTURE\\after_freezing_70_30\\convnextv2_tiny\\provenance.json",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "EfficientNet-B0",
+      "predictions": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\efficientnet_b0\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\efficientnet_b0\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\PICTURE\\after_freezing_70_30\\efficientnet_b0\\provenance.json",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "MobileNetV4-Conv-Small",
+      "predictions": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\mobilenetv4_conv_small\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\mobilenetv4_conv_small\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\PICTURE\\after_freezing_70_30\\mobilenetv4_conv_small\\provenance.json",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "ViT-B/16",
+      "predictions": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\vit_base_patch16_224\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\vit_base_patch16_224\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\PICTURE\\after_freezing_70_30\\vit_base_patch16_224\\provenance.json",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "ResNet-50",
+      "predictions": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\resnet50\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\resnet50\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\PICTURE\\after_freezing_70_30\\resnet50\\provenance.json",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "YOLO26n-cls",
+      "predictions": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\yolo26n_cls\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\yolo26n_cls\\runs\\train_run_verified302\\results.csv",
+      "provenance": "D:\\SkinCancerViT\\PICTURE\\after_freezing_70_30\\yolo26n_cls\\provenance.json",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "MobileNetV3-Small",
+      "predictions": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\mobilenetv3_small_100\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\mobilenetv3_small_100\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\PICTURE\\after_freezing_70_30\\mobilenetv3_small_100\\provenance.json",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "YOLOv8n-cls",
+      "predictions": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\yolov8n_cls_verified30\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\benchmark_70train_30frozen\\yolov8n_cls_verified30\\runs\\train_run_verified30\\results.csv",
+      "provenance": "D:\\SkinCancerViT\\PICTURE\\after_freezing_70_30\\yolov8n_cls\\provenance.json",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    }
+  ]
+}

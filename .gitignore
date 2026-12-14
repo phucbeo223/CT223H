@@ -1,0 +1,16 @@
+# Original training projects stay local; demo-web contains the exported demo assets.
+/Route_Planning_ban_giao/
+/SkinCancerViT/
+
+# Generated distribution archive and local environments.
+/AI_LAB_CT223H.zip
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db

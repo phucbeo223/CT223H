@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "models_each_version": 8,
+  "test_images_each_model": 990,
+  "same_test_image_membership_and_labels_before_and_after": true,
+  "excluded_90_10_and_non_990_test_splits": true,
+  "excluded_smoke_runs": true,
+  "excluded_yolo11_and_efficientnet_v2_l": true,
+  "counts": {
+    "charts_before": 7,
+    "charts_after": 7,
+    "paired_charts": 1,
+    "tables_before": 10,
+    "tables_after": 10
+  },
+  "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+}

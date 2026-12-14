@@ -1,0 +1,75 @@
+{
+  "condition": "before",
+  "models": [
+    "convnextv2_tiny",
+    "efficientnet_b0",
+    "mobilenetv4_conv_small",
+    "vit_b_16",
+    "resnet50",
+    "yolo26n_cls",
+    "mobilenet_v3_small",
+    "yolov8n_cls"
+  ],
+  "test_images_each": 990,
+  "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03",
+  "all_models_same_test_membership": true,
+  "excluded": "90/10 test splits, non-990 test splits, smoke runs, YOLO11, EfficientNetV2-L",
+  "sources": [
+    {
+      "model": "ConvNeXt V2-Tiny",
+      "predictions": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\convnextv2_tiny\\seed_42\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\convnextv2_tiny\\seed_42\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\convnextv2_tiny\\seed_42",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "EfficientNet-B0",
+      "predictions": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\efficientnet_b0\\seed_42\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\efficientnet_b0\\seed_42\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\efficientnet_b0\\seed_42",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "MobileNetV4-Conv-Small",
+      "predictions": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\mobilenetv4_conv_small\\seed_42\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\mobilenetv4_conv_small\\seed_42\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\mobilenetv4_conv_small\\seed_42",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "ViT-B/16",
+      "predictions": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\vit_b_16\\seed_42\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\vit_b_16\\seed_42\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\results\\dataset2_continue30_20260924\\vit_b_16\\seed_42",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "ResNet-50",
+      "predictions": "D:\\SkinCancerViT\\results\\dataset2_overnight_20260923\\resnet50\\seed_42\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\dataset2_overnight_20260923\\resnet50\\seed_42\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\results\\dataset2_overnight_20260923\\resnet50\\seed_42",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "YOLO26n-cls",
+      "predictions": "D:\\SkinCancerViT\\results\\dataset2_overnight_20260923\\yolo26n_cls\\seed_42\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\dataset2_overnight_20260923\\yolo26n_cls\\seed_42\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\results\\dataset2_overnight_20260923\\yolo26n_cls\\seed_42",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "MobileNetV3-Small",
+      "predictions": "D:\\SkinCancerViT\\results\\older_versions30_dataset2_20260924\\mobilenet_v3_small\\seed_42\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\older_versions30_dataset2_20260924\\mobilenet_v3_small\\seed_42\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\results\\older_versions30_dataset2_20260924\\mobilenet_v3_small\\seed_42",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    },
+    {
+      "model": "YOLOv8n-cls",
+      "predictions": "D:\\SkinCancerViT\\results\\older_versions30_dataset2_20260924\\yolov8n_cls\\seed_42\\predictions.csv",
+      "history": "D:\\SkinCancerViT\\results\\older_versions30_dataset2_20260924\\yolov8n_cls\\seed_42\\history.csv",
+      "provenance": "D:\\SkinCancerViT\\results\\older_versions30_dataset2_20260924\\yolov8n_cls\\seed_42",
+      "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+    }
+  ]
+}

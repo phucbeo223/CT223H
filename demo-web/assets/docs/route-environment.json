@@ -1,0 +1,12 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "osmium": "4.3.1",
+    "plotly": "7.1.0",
+    "pandas": "3.0.6"
+  },
+  "repeats": 3,
+  "locations": 8193,
+  "note": "Fresh heuristic per run; setup included in total. Map load, validation and HTML export excluded. States count includes goal, excludes heuristic preprocessing."
+}

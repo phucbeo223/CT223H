@@ -1,0 +1,10 @@
+﻿scenario,algorithm,distance_m,states,valid,setup_ms,search_ms,total_ms
+nearest_food,UCS,659.152,1810,True,0.0,7.414,7.414
+nearest_food,Astar_straight,659.152,405,True,0.661,3.63,4.499
+nearest_food,Astar_no_waypoints,659.152,38,True,26.7,0.292,27.152
+home_via_stops,UCS,2256.329,25604,True,0.0,141.91,141.91
+home_via_stops,Astar_straight,2256.329,8477,True,0.501,59.99,60.622
+home_via_stops,Astar_no_waypoints,2256.329,4864,True,27.329,33.759,61.943
+library_via_stops,UCS,1317.027,6252,True,0.0,29.872,29.872
+library_via_stops,Astar_straight,1317.027,1763,True,0.526,12.374,12.845
+library_via_stops,Astar_no_waypoints,1317.027,1077,True,27.153,7.562,33.951
