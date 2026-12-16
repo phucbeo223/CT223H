@@ -1,6 +1,6 @@
 # CS221 HW7 — From Language to Logic
 
-Mã nguồn bài làm gốc từ `CS221_HW7_Logic.zip`, được tích hợp vào Chủ đề 3 của website CT223H AI Lab. Mã khung Stanford CS221, thư viện logic và semantic parser ghi tác giả Percy Liang. Lời giải nằm trong `submission.py`; tự luận phần 6–7 nằm trong `hw7_logic_writeup.tex`.
+Mã nguồn bài làm gốc từ `CS221_HW7_Logic.zip`, được tích hợp vào Chủ đề 3 của website CT223H. Mã khung Stanford CS221, thư viện logic và semantic parser ghi tác giả Percy Liang. Lời giải nằm trong `submission.py`; tự luận phần 6–7 nằm trong `hw7_logic_writeup.tex`.
 
 ## Chạy
 
@@ -21,6 +21,6 @@ Nghiệm liar puzzle: Mark làm sập server; Susan nói thật. Truy vấn số
 
 ## Mở website
 
-Quay về thư mục repo và mở `index.html`, chọn Chủ đề 3 → Demo & kết quả. Demo web chạy offline; xem [hướng dẫn chi tiết](../demo-web/assets/docs/logic-guide.md).
+Quay về thư mục repo và mở `index.html`, chọn Chủ đề 3 → Demo & kết quả. Demo web chạy offline; xem [hướng dẫn chi tiết](../web/docs/logic-guide.md).
 
 Các thư mục Git lồng nhau, môi trường .venv, cache Python và metadata macOS từ ZIP đã được loại khỏi bản tích hợp.

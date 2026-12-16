@@ -69,13 +69,13 @@ Nói “bỏ một phát biểu” trên web là gỡ công thức tương đư�
 
 ## Xuất lại dữ liệu
 
-Từ thư mục repo, với dự án gốc trong `CS221_HW7_Logic`:
+Từ thư mục repo, với dự án gốc trong `03-logic/CS221_HW7_Logic`:
 
 ```powershell
-cd CS221_HW7_Logic
+cd 03-logic/CS221_HW7_Logic
 python run_checked_grader.py --json basic
-cd ..
-python demo-web/prepare_logic.py
+cd ../..
+python 03-logic/prepare.py
 node demo-web/verify.mjs
 ```
 

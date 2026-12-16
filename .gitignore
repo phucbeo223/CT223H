@@ -1,5 +1,6 @@
-# Original training projects stay local; demo-web contains the exported demo assets.
-/Route_Planning_ban_giao/
+# Original training projects stay local; each topic includes its own web export.
+/01-tim-duong/route/
+/02-phan-loai-da/SkinCancerViT
 /SkinCancerViT/
 
 # Generated distribution archive and local environments.

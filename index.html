@@ -3,13 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0; url=demo-web/index.html">
-  <title>CT223H — AI Lab</title>
+  <title>Báo cáo bài tập — CT223H</title>
   <link rel="icon" href="demo-web/assets/favicon.svg" type="image/svg+xml">
-  <style>body{font:16px/1.7 "Segoe UI",Arial,sans-serif;background:#f6f7f4;color:#253b34;max-width:600px;margin:15vh auto;padding:24px}a{color:#1f5144}h1{letter-spacing:-1px}</style>
+  <link rel="stylesheet" href="demo-web/styles.css">
+  <link rel="stylesheet" href="03-logic/web/logic.css">
+  <script defer src="01-tim-duong/web/data.js"></script>
+  <script defer src="01-tim-duong/web/demo.js"></script>
+  <script defer src="02-phan-loai-da/web/data.js"></script>
+  <script defer src="02-phan-loai-da/web/demo.js"></script>
+  <script defer src="03-logic/web/logic-data.js"></script>
+  <script defer src="03-logic/web/logic-engine.js"></script>
+  <script defer src="03-logic/web/demo.js"></script>
+  <script defer src="demo-web/app.js"></script>
 </head>
 <body>
-  <h1>CT223H — AI Lab</h1>
-  <p><a href="demo-web/index.html">Mở website báo cáo học phần →</a></p>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="#home">CT223H <span>Trí tuệ nhân tạo</span></a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#home" data-nav="home">Tổng quan</a>
+        <a href="#documents" data-nav="documents">Tài liệu</a>
+        <button id="guide-button">Hướng dẫn</button>
+        <button id="present-button" class="button"><span data-icon="expand"></span>Trình chiếu</button>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <dialog id="guide-dialog" aria-labelledby="guide-title">
+    <button class="dialog-close" data-close="guide-dialog" aria-label="Đóng">×</button>
+    <h2 id="guide-title">Hướng dẫn trình bày</h2>
+    <p>Chọn Trình chiếu, dùng phím ← và → để chuyển phần. Nhấn Esc để thoát.</p>
+    <ol>
+      <li><b>Tìm đường.</b> Chọn tuyến Gates → Rains. Phát tuyến rồi so sánh quãng đường và số trạng thái của UCS với A*.</li>
+      <li><b>Phân loại da.</b> Chọn ViT-B/16. So sánh độ chính xác trước và sau khi cố định trọng số, sau đó mở một mẫu dự đoán sai.</li>
+      <li><b>Logic.</b> Thay số người nói thật và xem số nghiệm thay đổi. Khôi phục giả thiết gốc để xác định ai gây sự cố.</li>
+    </ol>
+    <a href="#route/overview" class="button primary" data-close="guide-dialog">Mở bài 01</a>
+  </dialog>
+  <dialog id="image-dialog" class="image-dialog" aria-label="Xem biểu đồ đầy đủ"><button class="dialog-close icon-button" data-close="image-dialog" aria-label="Đóng">×</button><img id="expanded-image" alt=""><p id="expanded-caption"></p></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

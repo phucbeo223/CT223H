@@ -12,5 +12,5 @@
 *.jpg -text
 
 # Preserve whitespace in copied source documents from the original assignments.
-demo-web/assets/docs/** -whitespace
-CS221_HW7_Logic/** -whitespace
+*/web/docs/** -whitespace
+03-logic/CS221_HW7_Logic/** -whitespace

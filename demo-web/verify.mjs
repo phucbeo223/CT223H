@@ -4,13 +4,15 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
-const root=path.dirname(fileURLToPath(import.meta.url));
+const root=path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const dataContext={window:{}};
-vm.runInNewContext(read('data.js'),dataContext);
-const data=dataContext.window.LAB_DATA;
-vm.runInNewContext(read('logic-data.js'),dataContext);
-vm.runInNewContext(read('logic-engine.js'),dataContext);
+const entry=read('index.html');
+const scripts=[...entry.matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]);
+for(const file of scripts.filter(f=>f.endsWith('/data.js')))vm.runInNewContext(read(file),dataContext);
+const data={...dataContext.window.ROUTE_DATA,...dataContext.window.SKIN_DATA};
+vm.runInNewContext(read('03-logic/web/logic-data.js'),dataContext);
+vm.runInNewContext(read('03-logic/web/logic-engine.js'),dataContext);
 const logic=dataContext.window.LOGIC_DATA, engine=dataContext.window.LogicEngine;
 assert.equal(logic.grading.score,30);
 assert.equal(logic.grading.extraScore,6);
@@ -63,7 +65,7 @@ for(const condition of ['before','after']){
   }
 }
 for(const s of data.samples){
-  assert.ok(fs.existsSync(path.join(root,'assets/samples',s.id+'.jpg')));
+  assert.ok(fs.existsSync(path.join(root,'02-phan-loai-da/web/samples',s.id+'.jpg')));
   for(const m of data.models){
     const pred=s.predictions[m.model];
     assert.equal(pred.probabilities.length,7);
@@ -87,18 +89,17 @@ const location={hash:'#home'};
 let now=0;
 const sandbox={window:{LAB_DATA:data,LOGIC_DATA:logic,LogicEngine:engine,scrollTo(){},addEventListener(){},devicePixelRatio:1},document,location,navigator:{},performance:{now:()=>now},requestAnimationFrame:fn=>frames.push(fn),setTimeout:()=>0,clearTimeout(){},URL,Blob,console};
 const context=vm.createContext(sandbox);
-vm.runInContext(read('topic3.js'),context,{filename:'topic3.js'});
-vm.runInContext(read('app.js'),context,{filename:'app.js'});
+for(const file of scripts) vm.runInContext(read(file),context,{filename:file});
 const run=code=>vm.runInContext(code,context);
 const pages=['home','route/overview','route/method','route/demo','route/docs','skin/overview','skin/method','skin/demo','skin/docs','topic3','topic3/method','topic3/demo','topic3/docs','documents'];
 let localLinks=0;
-for(const page of pages){
+for(const page of [...pages,"entry"]){
   location.hash='#'+page;
   run('render()');
-  const html=element('#main').innerHTML;
+  const html=page==='entry'?entry:element('#main').innerHTML;
   assert.ok(html.length>100);
   assert.ok(!html.includes('undefined')&&!html.includes('NaN'),`Bad rendered value in ${page}`);
-  for(const match of html.matchAll(/(?:src|href|data-image)="(assets\/[^"#]+)"/g)){
+  for(const match of html.matchAll(/(?:src|href|data-image)="([^"#]+)"/g)){
     assert.ok(fs.existsSync(path.join(root,match[1])),`Missing ${match[1]} in ${page}`);
     localLinks++;
   }
@@ -122,9 +123,9 @@ events.click({target:targetFor('[data-sort]',{sort:'Accuracy_after_percent'})});
 assert.ok(element('#comparison-table').innerHTML.indexOf('MobileNetV4-Conv-Small')<element('#comparison-table').innerHTML.indexOf('ViT-B/16'));
 events.click({target:targetFor('#next-sample',{})});assert.equal(element('#sample-select').value,0);
 location.hash='#home';run('render()');
-events.click({target:targetFor('[data-filter]',{filter:'complete'})});
-assert.ok(!element('#main').innerHTML.includes('class="pending-card'));
-assert.ok(element('#main').innerHTML.includes('class="topic-card logic"'));
+const home=element('#main').innerHTML;
+for(const id of ['route','skin','topic3'])for(const section of ['overview','method','demo'])assert.ok(home.includes(`href="#${id}/${section}"`));
+for(const result of ['4.864','794/990','35/35']) assert.ok(home.includes(result));
 location.hash='#topic3/demo';run('render()');
 for(const p of logic.propositions)events.change({target:{id:'logic-proposition',value:p.id,dataset:{}}});
 events.click({target:targetFor('[data-truth-row]',{truthRow:'3'})});
@@ -146,4 +147,4 @@ events.change({target:{id:'logic-integer',value:'1.5',dataset:{}}});
 assert.ok(element('#logic-integer-content').innerHTML.includes('role="alert"'));
 events.change({target:{id:'logic-integer',value:'',dataset:{}}});
 assert.ok(element('#logic-integer-content').innerHTML.includes('role="alert"'));
-console.log(`PASS: ${pages.length} pages, ${localLinks} local resource references, all route selectors, playback, 9 metrics, 8 model selectors, 9 samples, sorting and filters.`);
+console.log(`PASS: ${pages.length} pages, ${localLinks} local resource references, all route selectors, playback, 9 metrics, 8 model selectors, 9 samples, sorting and home links.`);

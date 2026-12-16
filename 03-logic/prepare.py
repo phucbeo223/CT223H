@@ -10,7 +10,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE.parent / 'CS221_HW7_Logic'
+SOURCE = HERE / 'CS221_HW7_Logic'
 sys.path.insert(0, str(SOURCE))
 import logic
 import nlparser
@@ -127,9 +127,9 @@ grading = {'score': sum(t['score'] for t in regular), 'max': sum(t['max_score'] 
 data = {'propositions': propositions, 'firstOrder': first_order, 'liar': liar, 'integers': integers,
         'parserExamples': parser_examples, 'parserCorpus': parser_corpus, 'folCases': fol_cases, 'grading': grading,
         'sourceSha256': hashlib.sha256((SOURCE / 'submission.py').read_bytes()).hexdigest()}
-(HERE / 'logic-data.js').write_text('window.LOGIC_DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+(HERE / 'web' / 'logic-data.js').write_text('window.LOGIC_DATA=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 
-docs = HERE / 'assets' / 'docs'
+docs = HERE / 'web' / 'docs'
 for original, name in [('submission.py', 'logic-submission.py'), ('logic.py', 'logic-engine.py'),
                        ('nlparser.py', 'logic-nlparser.py'), ('hw7_logic_writeup.tex', 'logic-writeup.tex'),
                        ('grader-basic.json', 'logic-grader.json'), ('grader-output.txt', 'logic-grader.txt')]:
