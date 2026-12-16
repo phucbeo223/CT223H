@@ -1,0 +1,10 @@
+[project]
+name = "cs221-hw7-logic"
+version = "0.1.0"
+description = "CS221 Autumn 2025 - HW7 Logic"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv]
+package = false

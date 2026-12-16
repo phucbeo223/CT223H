@@ -13,3 +13,4 @@
 
 # Preserve whitespace in copied source documents from the original assignments.
 demo-web/assets/docs/** -whitespace
+CS221_HW7_Logic/** -whitespace

@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#163e35">
-  <meta name="description" content="Báo cáo học phần CT223H: tìm đường UCS/A*, phân loại ảnh HAM10000 và kết quả thực nghiệm tương tác.">
+  <meta name="description" content="Báo cáo CT223H: tìm đường UCS/A*, phân loại ảnh HAM10000 và From Language to Logic, kèm cách làm và demo tương tác.">
   <title>CT223H — AI Lab</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="logic.css">
   <script src="data.js" defer></script>
+  <script src="logic-data.js" defer></script>
+  <script src="logic-engine.js" defer></script>
+  <script src="topic3.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -20,7 +24,7 @@
     <div class="sidebar-label topics-label">NỘI DUNG HỌC PHẦN <span>03</span></div>
     <a class="topic-nav" href="#route" data-nav="route"><span class="topic-number">01</span><span>Tìm đường tối ưu<small>Route Planning</small></span><i class="status-dot"></i></a>
     <a class="topic-nav" href="#skin" data-nav="skin"><span class="topic-number">02</span><span>Phân loại tổn thương da<small>SkinCancerViT</small></span><i class="status-dot"></i></a>
-    <a class="topic-nav" href="#topic3" data-nav="topic3"><span class="topic-number">03</span><span>Chủ đề tiếp theo<small>Sẽ cập nhật sau</small></span><span data-icon="lock"></span></a>
+    <a class="topic-nav" href="#topic3" data-nav="topic3"><span class="topic-number">03</span><span>Từ ngôn ngữ đến logic<small>CS221 HW7 · Logic</small></span><i class="status-dot"></i></a>
     <div class="sidebar-divider"></div>
     <a class="nav-item" href="#documents" data-nav="documents"><span data-icon="folder"></span>Tài liệu & mã nguồn</a>
     <button class="nav-item" id="guide-button"><span data-icon="play"></span>Hướng dẫn demo</button>
@@ -32,7 +36,7 @@
     <footer class="footer"><span>CT223H <b>·</b> TRÍ TUỆ NHÂN TẠO</span><span>Từ ý tưởng đến kết quả thực nghiệm <span class="footer-star">✳</span></span></footer>
   </div>
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
-  <dialog id="guide-dialog" aria-labelledby="guide-title"><button class="dialog-close icon-button" data-close="guide-dialog" aria-label="Đóng">×</button><span class="eyebrow">SẴN SÀNG CHO BUỔI BÁO CÁO</span><h2 id="guide-title">Một hành trình demo, 5 bước.</h2><p class="muted">Gợi ý trình bày trong khoảng 8–10 phút.</p><ol class="guide-steps"><li><b>Giới thiệu tổng quan</b><span>Mục tiêu học phần và hai bài làm đã hoàn thành.</span></li><li><b>Giải thích bài tìm đường</b><span>Mở “Cách làm”, giới thiệu trạng thái, UCS và hai heuristic A*.</span></li><li><b>Chạy lại hình tuyến đường</b><span>Trong “Demo & kết quả”, đổi tình huống, thuật toán rồi bấm “Phát tuyến đường”. Đối chiếu khoảng cách và số trạng thái.</span></li><li><b>Khám phá bài phân loại ảnh</b><span>So sánh 8 mô hình trước/sau freezing, đổi chỉ số, xem ma trận nhầm lẫn và mẫu dự đoán đã lưu.</span></li><li><b>Kết luận & hướng phát triển</b><span>Nêu giới hạn thực nghiệm, mở tài liệu minh chứng và giới thiệu Chủ đề 3.</span></li></ol><a href="#route" class="button primary" data-close="guide-dialog">Bắt đầu với Chủ đề 1 <span>→</span></a></dialog>
+  <dialog id="guide-dialog" aria-labelledby="guide-title"><button class="dialog-close icon-button" data-close="guide-dialog" aria-label="Đóng">×</button><span class="eyebrow">SẴN SÀNG CHO BUỔI BÁO CÁO</span><h2 id="guide-title">Ba chủ đề, một hành trình demo.</h2><p class="muted">Gợi ý trình bày trong khoảng 12–15 phút.</p><ol class="guide-steps"><li><b>Giới thiệu tổng quan</b><span>Mục tiêu học phần và ba bài làm đã tích hợp.</span></li><li><b>Giải thích bài tìm đường</b><span>Mở “Cách làm”, giới thiệu trạng thái, UCS và hai heuristic A*.</span></li><li><b>Phát tuyến đường</b><span>Đổi tình huống, thuật toán rồi bấm “Phát tuyến đường”. Đối chiếu khoảng cách và số trạng thái.</span></li><li><b>Khám phá bài phân loại ảnh</b><span>So sánh 8 mô hình trước/sau freezing, đổi chỉ số, xem ma trận nhầm lẫn và mẫu dự đoán đã lưu.</span></li><li><b>Demo từ ngôn ngữ đến logic</b><span>Bật/tắt biến trong bảng chân trị, thay giả thiết bài người nói dối, thử hai câu có thứ tự lượng từ khác nhau.</span></li><li><b>Kết luận và minh chứng</b><span>Nêu giới hạn mô hình, mở log grader và tài liệu gốc của ba bài.</span></li></ol><a href="#route" class="button primary" data-close="guide-dialog">Bắt đầu với Chủ đề 1 <span>→</span></a></dialog>
   <dialog id="image-dialog" class="image-dialog" aria-label="Xem biểu đồ đầy đủ"><button class="dialog-close icon-button" data-close="image-dialog" aria-label="Đóng">×</button><img id="expanded-image" alt=""><p id="expanded-caption"></p></dialog>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>

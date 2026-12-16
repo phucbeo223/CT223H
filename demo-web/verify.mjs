@@ -9,6 +9,33 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const dataContext={window:{}};
 vm.runInNewContext(read('data.js'),dataContext);
 const data=dataContext.window.LAB_DATA;
+vm.runInNewContext(read('logic-data.js'),dataContext);
+vm.runInNewContext(read('logic-engine.js'),dataContext);
+const logic=dataContext.window.LOGIC_DATA, engine=dataContext.window.LogicEngine;
+assert.equal(logic.grading.score,30);
+assert.equal(logic.grading.extraScore,6);
+assert.equal(logic.grading.tests,35);
+for(const p of logic.propositions){
+  assert.deepEqual(JSON.parse(JSON.stringify(engine.truthTable(p.ast,p.atoms))),JSON.parse(JSON.stringify(p.truthTable)));
+}
+for(const row of logic.liar.assignments){
+  const facts=new Set();
+  for(let i=0;i<4;i++)for(const [offset,predicate] of [[0,'TellTruth'],[4,'CrashedServer']])if(row.values[offset+i])facts.add(`${predicate}(${logic.liar.people[i]})`);
+  for(let i=0;i<6;i++)assert.equal(engine.evaluate(logic.liar.formulas[i],facts,logic.liar.people),row.laws[i]);
+}
+for(const f of logic.folCases)assert.equal(engine.evaluate(logic.firstOrder.find(x=>x.id===f.formula).ast,new Set(f.facts.map(([n,args])=>engine.key(n,args))),f.domain),f.result);
+for(const example of [...logic.parserCorpus,...logic.parserExamples])assert.deepEqual(JSON.parse(JSON.stringify(engine.parse(example.sentence).ast)),JSON.parse(JSON.stringify(example.ast)));
+for(const sentence of ['', 'Every robot hacks some machine.', '<script>alert(1)</script>.','Every person likes some cat'])assert.throws(()=>engine.parse(sentence));
+const originalModels=engine.liarModels(logic.liar);
+assert.equal(originalModels.length,1);
+assert.deepEqual(JSON.parse(JSON.stringify(originalModels[0].facts)),JSON.parse(JSON.stringify(logic.liar.models[0])));
+assert.equal(engine.classify(originalModels,'mark'),'ENTAILMENT');
+assert.equal(engine.classify([],'mark'),'INCONSISTENT');
+for(const truthCount of [0,1,2,3,4,'any'])for(const culpritCount of [0,1,2,3,4,'any'])for(const enabled of [[true,true,true,true],[false,true,true,true],[false,false,false,false]]){
+  const expected=logic.liar.assignments.filter(row=>enabled.every((on,i)=>!on||row.laws[i])&&(truthCount==='any'||row.values.slice(0,4).filter(Boolean).length===truthCount)&&(culpritCount==='any'||row.values.slice(4).filter(Boolean).length===culpritCount));
+  assert.equal(engine.liarModels(logic.liar,truthCount,culpritCount,enabled).length,expected.length);
+}
+console.log('PASS: JavaScript logic matches Python for truth tables, all 256 assignments × 6 laws, 24 FOL cases, 137 parser cases, and 108 altered-premise scenarios.');
 assert.equal(data.routes.length,9);
 assert.equal(data.models.length,8);
 assert.equal(data.samples.length,9);
@@ -55,14 +82,15 @@ const context2d={measureText:t=>({width:t.length*6})};
 for(const method of ['scale','fillRect','beginPath','moveTo','lineTo','stroke','arc','fill','roundRect'])context2d[method]=(...args)=>{for(const a of args)if(typeof a==='number')assert.ok(Number.isFinite(a),`Canvas ${method} contains non-finite coordinate`);};
 context2d.fillText=(text,x,y)=>{assert.ok(Number.isFinite(x)&&Number.isFinite(y));};
 function element(id){if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',value:'',disabled:false,dataset:{},classList:classList(),setAttribute(){},removeAttribute(){},focus(){},scrollIntoView(){},getBoundingClientRect:()=>({width:900,height:390}),getContext:()=>context2d,click(){},remove(){},showModal(){this.open=true;},close(){this.open=false;}});return elements.get(id);}
-const document={querySelector(selector){if(selector==='#route-canvas'&&!element('#main').innerHTML.includes('id="route-canvas"'))return null;return element(selector);},querySelectorAll:()=>[],addEventListener:(k,fn)=>{events[k]=fn;},body:{classList:classList(),append(){}},createElement:()=>element('created'),title:''};
+const document={querySelector(selector){if(selector==='#route-canvas'&&!element('#main').innerHTML.includes('id="route-canvas"'))return null;return element(selector);},querySelectorAll:()=>[],addEventListener:(k,fn)=>{const previous=events[k];events[k]=event=>{previous?.(event);return fn(event);};},body:{classList:classList(),append(){}},createElement:()=>element('created'),title:''};
 const location={hash:'#home'};
 let now=0;
-const sandbox={window:{LAB_DATA:data,scrollTo(){},addEventListener(){},devicePixelRatio:1},document,location,navigator:{},performance:{now:()=>now},requestAnimationFrame:fn=>frames.push(fn),setTimeout:()=>0,clearTimeout(){},URL,Blob,console};
+const sandbox={window:{LAB_DATA:data,LOGIC_DATA:logic,LogicEngine:engine,scrollTo(){},addEventListener(){},devicePixelRatio:1},document,location,navigator:{},performance:{now:()=>now},requestAnimationFrame:fn=>frames.push(fn),setTimeout:()=>0,clearTimeout(){},URL,Blob,console};
 const context=vm.createContext(sandbox);
+vm.runInContext(read('topic3.js'),context,{filename:'topic3.js'});
 vm.runInContext(read('app.js'),context,{filename:'app.js'});
 const run=code=>vm.runInContext(code,context);
-const pages=['home','route/overview','route/method','route/demo','route/docs','skin/overview','skin/method','skin/demo','skin/docs','topic3','documents'];
+const pages=['home','route/overview','route/method','route/demo','route/docs','skin/overview','skin/method','skin/demo','skin/docs','topic3','topic3/method','topic3/demo','topic3/docs','documents'];
 let localLinks=0;
 for(const page of pages){
   location.hash='#'+page;
@@ -94,8 +122,28 @@ events.click({target:targetFor('[data-sort]',{sort:'Accuracy_after_percent'})});
 assert.ok(element('#comparison-table').innerHTML.indexOf('MobileNetV4-Conv-Small')<element('#comparison-table').innerHTML.indexOf('ViT-B/16'));
 events.click({target:targetFor('#next-sample',{})});assert.equal(element('#sample-select').value,0);
 location.hash='#home';run('render()');
-events.click({target:targetFor('[data-filter]',{filter:'pending'})});
-assert.ok(!element('#main').innerHTML.includes('class="topic-card'));
 events.click({target:targetFor('[data-filter]',{filter:'complete'})});
 assert.ok(!element('#main').innerHTML.includes('class="pending-card'));
+assert.ok(element('#main').innerHTML.includes('class="topic-card logic"'));
+location.hash='#topic3/demo';run('render()');
+for(const p of logic.propositions)events.change({target:{id:'logic-proposition',value:p.id,dataset:{}}});
+events.click({target:targetFor('[data-truth-row]',{truthRow:'3'})});
+assert.ok(element('#logic-truth').innerHTML.includes('Sai · FALSE'));
+for(const f of logic.firstOrder)events.change({target:{id:'logic-fol',value:f.id,dataset:{}}});
+events.change({target:{id:'logic-truth-count',value:'4',dataset:{}}});
+assert.ok(element('#logic-liar').innerHTML.includes('Không có mô hình'));
+events.click({target:targetFor('#logic-reset',{})});
+assert.ok(element('#logic-liar').innerHTML.includes('Nghiệm duy nhất'));
+element('#logic-sentence').value='There is some cat that every person likes.';
+events.submit({target:{id:'logic-parser-form'},preventDefault(){}});
+assert.ok(element('#logic-parser-result').innerHTML.includes('∃y'));
+element('#logic-sentence').value='<img src=x onerror=alert(1)>.';
+events.submit({target:{id:'logic-parser-form'},preventDefault(){}});
+assert.ok(!element('#logic-parser-result').innerHTML.includes('<img'));
+events.change({target:{id:'logic-integer',value:'5',dataset:{}}});
+assert.ok(element('#logic-integer-content').innerHTML.includes('y = 6'));
+events.change({target:{id:'logic-integer',value:'1.5',dataset:{}}});
+assert.ok(element('#logic-integer-content').innerHTML.includes('role="alert"'));
+events.change({target:{id:'logic-integer',value:'',dataset:{}}});
+assert.ok(element('#logic-integer-content').innerHTML.includes('role="alert"'));
 console.log(`PASS: ${pages.length} pages, ${localLinks} local resource references, all route selectors, playback, 9 metrics, 8 model selectors, 9 samples, sorting and filters.`);
