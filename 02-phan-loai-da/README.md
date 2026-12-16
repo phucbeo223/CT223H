@@ -1,5 +1,7 @@
 # 02 — Phân loại tổn thương da
 
+[Hướng dẫn sửa code](SUA_CODE.md) · [Chạy thử](thu.py) · [Bảng tra cả ba bài](../ON_TAP.md)
+
 **Mục tiêu** là so sánh 8 mô hình phân loại ảnh HAM10000 vào 7 nhóm, trước và sau khi cố định một phần trọng số.
 
 **Kết quả** trên cùng 990 ảnh kiểm thử cho thấy độ chính xác của ViT-B/16 thay đổi từ 78,38% lên 80,20%. Các lượt huấn luyện có một số điều kiện khác nhau nên chưa thể quy toàn bộ thay đổi cho việc cố định trọng số.

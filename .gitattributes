@@ -14,3 +14,5 @@
 # Preserve whitespace in copied source documents from the original assignments.
 */web/docs/** -whitespace
 03-logic/CS221_HW7_Logic/** -whitespace
+01-tim-duong/route/** -whitespace
+*.pbf -text

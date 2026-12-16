@@ -1,10 +1,21 @@
 # Original training projects stay local; each topic includes its own web export.
-/01-tim-duong/route/
+/01-tim-duong/route/*
+!/01-tim-duong/route/submission.py
+!/01-tim-duong/route/util.py
+!/01-tim-duong/route/mapUtil.py
+!/01-tim-duong/route/test_project.py
+!/01-tim-duong/route/run_project.py
+!/01-tim-duong/route/requirements-lock.txt
+!/01-tim-duong/route/data/
+/01-tim-duong/route/data/*
+!/01-tim-duong/route/data/stanford.pbf
+!/01-tim-duong/route/data/stanford-landmarks.json
 /02-phan-loai-da/SkinCancerViT
 /SkinCancerViT/
 
 # Generated distribution archive and local environments.
 /AI_LAB_CT223H.zip
+/ON_TAP_CT223H.zip
 .venv/
 venv/
 node_modules/

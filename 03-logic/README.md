@@ -1,5 +1,7 @@
 # 03 — Từ ngôn ngữ đến logic
 
+[Hướng dẫn sửa code](SUA_CODE.md) · [Chạy thử](thu.py) · [Bảng tra cả ba bài](../ON_TAP.md)
+
 **Mục tiêu** là biểu diễn các phát biểu bằng logic và kiểm tra kết luận từ giả thiết. Các ví dụ gồm bảng chân trị, quan hệ gia đình, bài toán người nói dối, chẵn lẻ và phân tích câu tiếng Anh.
 
 **Kết quả** đạt 30/30 điểm chính và 6/6 điểm bổ sung trong 35 kiểm thử tại máy. Chưa chấm phần tự luận. Với giả thiết ban đầu, chỉ một trong 256 phép gán thỏa mãn. Mark gây sự cố và Susan nói thật.
