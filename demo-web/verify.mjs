@@ -39,7 +39,13 @@ for(const truthCount of [0,1,2,3,4,'any'])for(const culpritCount of [0,1,2,3,4,'
 }
 console.log('PASS: JavaScript logic matches Python for truth tables, all 256 assignments × 6 laws, 24 FOL cases, 137 parser cases, and 108 altered-premise scenarios.');
 assert.equal(data.routes.length,9);
-assert.equal(data.models.length,8);
+assert.equal(data.models.length,13);
+assert.equal(data.benchmark,'benchmark_801010');
+assert.equal(new Set(data.models.map(m=>m.model)).size,13);
+assert.ok(data.models.every(m=>m['Macro-F1_delta_pp']<0));
+const leaders=key=>[...data.models].sort((a,b)=>b[key]-a[key])[0].model;
+assert.equal(leaders('Accuracy_before_percent'),'ViT-B/16');
+assert.equal(leaders('Macro-F1_before_percent'),'Swin-T');
 assert.equal(data.samples.length,9);
 assert.equal(data.dataset.splits.test.images,990);
 for(const scenario of new Set(data.routes.map(r=>r.scenario))){
@@ -66,15 +72,15 @@ for(const condition of ['before','after']){
 }
 for(const s of data.samples){
   assert.ok(fs.existsSync(path.join(root,'02-phan-loai-da/web/samples',s.id+'.jpg')));
-  for(const m of data.models){
-    const pred=s.predictions[m.model];
+  for(const condition of ['before','after'])for(const m of data.models){
+    const pred=s.predictions[condition][m.model];
     assert.equal(pred.probabilities.length,7);
     assert.ok(pred.probabilities.every(p=>Number.isFinite(p)&&p>=0&&p<=1));
     assert.ok(Math.abs(pred.probabilities.reduce((a,b)=>a+b,0)-1)<.00001);
     assert.equal(pred.label,data.labels[pred.probabilities.indexOf(Math.max(...pred.probabilities))]);
   }
 }
-console.log('PASS: 9 optimal route records, 16 confusion matrices (990 images each), and 72 saved predictions.');
+console.log('PASS: 9 optimal route records, 26 confusion matrices (990 images each), and 234 saved predictions.');
 
 // Exercise page generation and interaction handlers without needing a browser,
 // GPU, network, or new packages. The real visual layout is inspected in Chrome.
@@ -116,16 +122,31 @@ assert.equal(element('#replay-button').disabled,false);
 assert.ok(element('#replay-status').textContent.startsWith('Hoàn tất'));
 location.hash='#skin/demo';run('render()');
 for(const metric of Object.keys(run('metrics'))){events.change({target:{id:'metric-select',value:metric}});assert.ok(!element('#comparison-chart').innerHTML.includes('NaN'));}
-for(const model of data.models){events.change({target:{id:'model-select',value:model.model}});for(const condition of ['before','after'])events.change({target:{id:'condition-select',value:condition}});}
+assert.ok(element('#main').innerHTML.includes('826 / 990 ảnh'));
+assert.ok(element('#main').innerHTML.includes('&gt;99,99%') && element('#main').innerHTML.includes('99,62%'));
+for(const model of data.models){
+  events.change({target:{id:'model-select',value:model.model}});
+  for(const condition of ['before','after']){
+    events.change({target:{id:'condition-select',value:condition}});
+    const correct=Math.round(model[`Accuracy_${condition}_percent`]*9.9);
+    assert.ok(element('#matrix-content').innerHTML.includes(`${correct} / 990 ảnh`));
+    assert.ok(element('#sample-content').innerHTML.includes(run('skinConditions[state.condition]')));
+    for(const sample of data.samples){
+      events.change({target:{id:'sample-select',value:String(data.samples.indexOf(sample))}});
+      const html=element('#sample-content').innerHTML;
+      assert.ok(html.includes(sample.id)&&html.includes(model.model)&&!html.includes('undefined')&&!html.includes('NaN'));
+    }
+  }
+}
 for(let i=0;i<data.samples.length;i++){events.change({target:{id:'sample-select',value:String(i)}});assert.ok(element('#sample-content').innerHTML.includes(data.samples[i].id));}
 const targetFor=(selector,dataset)=>({closest:s=>s===selector?{dataset}:null});
-events.click({target:targetFor('[data-sort]',{sort:'Accuracy_after_percent'})});
+events.click({target:targetFor('[data-sort]',{sort:'Accuracy_before_percent'})});
 assert.ok(element('#comparison-table').innerHTML.indexOf('MobileNetV4-Conv-Small')<element('#comparison-table').innerHTML.indexOf('ViT-B/16'));
 events.click({target:targetFor('#next-sample',{})});assert.equal(element('#sample-select').value,0);
 location.hash='#home';run('render()');
 const home=element('#main').innerHTML;
 for(const id of ['route','skin','topic3'])for(const section of ['overview','method','demo'])assert.ok(home.includes(`href="#${id}/${section}"`));
-for(const result of ['4.864','794/990','35/35']) assert.ok(home.includes(result));
+for(const result of ['4.864','826/990','70,60%','35/35']) assert.ok(home.includes(result));
 location.hash='#topic3/demo';run('render()');
 for(const p of logic.propositions)events.change({target:{id:'logic-proposition',value:p.id,dataset:{}}});
 events.click({target:targetFor('[data-truth-row]',{truthRow:'3'})});
@@ -147,4 +168,4 @@ events.change({target:{id:'logic-integer',value:'1.5',dataset:{}}});
 assert.ok(element('#logic-integer-content').innerHTML.includes('role="alert"'));
 events.change({target:{id:'logic-integer',value:'',dataset:{}}});
 assert.ok(element('#logic-integer-content').innerHTML.includes('role="alert"'));
-console.log(`PASS: ${pages.length} pages, ${localLinks} local resource references, all route selectors, playback, 9 metrics, 8 model selectors, 9 samples, sorting and home links.`);
+console.log(`PASS: ${pages.length} pages, ${localLinks} local resource references, all route selectors, playback, 9 metrics, 13 model selectors, 9 samples, sorting and home links.`);

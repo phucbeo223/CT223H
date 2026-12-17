@@ -1,110 +1,23 @@
-# Huấn luyện với dữ liệu HAM10000 tại máy
+# HAM10000 · Huấn luyện 13 mô hình
 
-Ảnh và `HAM10000_metadata.csv` được đọc trực tiếp từ `data/archive (2)/`.
-Không cần tải lại bộ dữ liệu hoặc giải nén lại file ZIP.
+Hoàn tất lúc 06:23 ngày 17/12/2026. Thư mục kết quả trên máy gốc là `SkinCancerViT/results/benchmark_801010/`. Cả 26 lượt đều có bộ chỉ số kiểm thử, 13 lượt ở mỗi cấu hình.
 
-## Môi trường
+## Dữ liệu
 
-Môi trường riêng: `.venv`, Python 3.12, PyTorch 2.7.1 + CUDA 11.8,
-torchvision 0.22.1, Transformers 4.53.2.
-Cấu hình mặc định dành cho RTX 4050 Laptop 6 GB.
+- 10.015 ảnh, 7.470 tổn thương và 7 lớp. Các tập học, xác thực, kiểm thử có lần lượt 8.020, 1.005 và 990 ảnh. Không có mã ảnh, mã tổn thương hay mã SHA-256 ảnh trùng giữa các tập.
+- `scripts/prepare_original_801010.py` kiểm tra nhãn, mã tổn thương và lưu ảnh RGB 224 × 224. Bộ chia được giữ cố định từ kết quả gốc.
+- Chỉ khi huấn luyện mới lật ngang/dọc, xoay tối đa 15°, phóng 1–1,1 lần và thay đổi độ sáng, độ tương phản tối đa 10%. Chuẩn hóa theo nhánh mô hình.
 
-Để dựng lại môi trường với Python 3.12 đã cài:
+## Thiết kế thực nghiệm
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu118
-.\.venv\Scripts\python.exe -m pip install -r requirements-train.txt
-```
+`scripts/run_801010.py` chạy `skincancer_vit/benchmark_801010.py` với seed 42 cho từng mô hình, dùng cùng bộ chia. Mức 0% cho phép cập nhật toàn bộ tham số. Mức 80% cố định 80% tham số đầu của backbone, giữ đầu phân loại 7 lớp được học. Mốc 80% có thể nằm giữa một tensor. Phần tương ứng được che gradient và khôi phục sau bước AdamW để tránh thay đổi do weight decay. Các thống kê BatchNorm vẫn có thể cập nhật.
 
-`requirements-train.lock.txt` ghi lại toàn bộ phiên bản thư viện đã cài ở máy
-này. Có thể dùng file đó thay cho `requirements-train.txt` sau bước cài PyTorch.
+Tốc độ học ban đầu của backbone là 10⁻⁵ và của đầu phân loại là 10⁻⁴. Dùng AdamW, weight decay 10⁻⁴, lịch cosine và cross-entropy có trọng số nghịch đảo tần suất lớp. Batch 2, 4 hoặc 16, tích lũy gradient tương ứng 8, 4 hoặc 1 lần. Dùng RTX 4050 Laptop GPU và CUDA AMP.
 
-Danh sách này phục vụ train; các thư viện giao diện Gradio và giải thích ảnh
-không nằm trong môi trường tối thiểu này. Bản CUDA được chọn theo
-[hướng dẫn PyTorch](https://pytorch.org/get-started/previous-versions/) và
-[yêu cầu driver NVIDIA](https://docs.nvidia.com/cuda/archive/11.8.0/cuda-toolkit-release-notes/).
+Mỗi lượt chạy tối đa 30 epoch. Dừng sớm từ epoch 10 với patience 5 và min_delta 0,002. Chọn epoch có Macro-F1 xác thực cao nhất, giữ epoch sớm nhất khi bằng điểm. Đánh giá checkpoint đó trên 990 ảnh kiểm thử.
 
-## Chạy train
+## Đối chiếu
 
-Mở PowerShell trong thư mục dự án:
+Trong thư mục kết quả, tìm `freeze_0` hoặc `freeze_80`, tên mô hình, lượt có `metrics.json` rồi `seed_42`. Tên thư mục cụ thể được ghi trong hai tệp provenance. Kiểm tra `protocol.json`, `history.csv`, `predictions.csv` và `confusion_matrix.csv`. Với 80%, xem thêm `freeze_verification.json`. Mã băm của phần bị đóng băng khớp trước và sau học trong cả 13 lượt.
 
-```powershell
-.\train.ps1
-```
-
-Nếu máy chặn script PowerShell, có thể chạy trực tiếp:
-
-```powershell
-$env:HF_HOME = "$PWD\.cache\huggingface"
-.\.venv\Scripts\python.exe -u -m skincancer_vit.train_local
-```
-
-Mặc định: 3 epoch, batch 4, tích lũy gradient 4 bước (batch hiệu dụng 16),
-FP16 và gradient checkpointing. Nếu thiếu VRAM, dùng `--batch-size 2`.
-Lần đầu cần mạng để tải backbone `google/vit-base-patch16-224-in21k`;
-ảnh huấn luyện được đọc tại máy. Không gửi ảnh hoặc model lên Hub.
-
-Kiểm tra dữ liệu mà chưa train:
-
-```powershell
-.\.venv\Scripts\python.exe -m skincancer_vit.train_local --prepare-only --verify-images
-```
-
-Chạy thử hai bước với một phần nhỏ dữ liệu:
-
-```powershell
-.\.venv\Scripts\python.exe -m skincancer_vit.train_local --max-steps 2 --max-train-samples 32 --max-eval-samples 16 --output-dir results/smoke
-```
-
-Tiếp tục từ checkpoint, thay đường dẫn bằng checkpoint thực tế:
-
-```powershell
-.\train.ps1 -ResumeFromCheckpoint 'results/ham10000/checkpoint-N'
-```
-
-## Dữ liệu và kết quả
-
-- Chia khoảng 80/10/10 theo **lesion_id**, phân tầng theo nhãn. Tỷ lệ số ảnh
-  có thể lệch vì một tổn thương có nhiều ảnh.
-- Một `lesion_id` chỉ thuộc một tập. Metadata không có patient_id nên
-  không thể khẳng định các tập độc lập theo bệnh nhân.
-- Giá trị tuổi thiếu được thay bằng tuổi trung bình tập train; các tham số
-  chuẩn hóa được tính trên tập train và lưu cùng cấu hình model.
-- Backbone ViT được fine-tune cùng phần dữ liệu bảng và lớp phân loại.
-- Model tốt nhất được chọn theo macro F1 trên validation; tập test chỉ
-  được đánh giá sau khi hoàn tất train.
-- `results/ham10000/data/`: danh sách ảnh mỗi tập và báo cáo kiểm tra.
-- `results/ham10000/checkpoint-*/`: checkpoint để tiếp tục train.
-- `results/ham10000/final_model/`: model tốt nhất và image processor.
-- `results/ham10000/train_results.json`, `test_results.json`: các chỉ số.
-
-HAM10000 có nhãn mất cân bằng; cần đọc thêm macro F1 và balanced accuracy,
-không chỉ accuracy. Chỉ số của lượt chạy thử không đại diện chất lượng model.
-Không chạy hai lượt train đồng thời trên GPU này.
-
-Lượt train đang được khởi chạy nền trong lần thiết lập này ghi nhật ký vào
-`results/train.stdout.log` và `results/train.stderr.log`, PID nằm trong
-`results/train.pid`. Đọc tiến độ trực tiếp bằng:
-
-```powershell
-Get-Content .\results\train.stdout.log -Wait -Tail 15
-```
-
-## Mở giao diện web sau khi train
-
-```powershell
-.\web.ps1
-```
-
-Truy cập http://127.0.0.1:7860. Giao diện dùng model trong
-`results/ham10000/final_model` và lấy mẫu ngẫu nhiên từ 990 ảnh test đã chia.
-Có thể tải ảnh lên, nhập tuổi và vị trí tổn thương để dự đoán, hoặc tạo bản đồ
-EigenCAM/ảnh GIF qua các lớp. EigenCAM biểu diễn đặc trưng ảnh, không phải bản
-đồ xác suất bệnh. Dùng Ctrl+C trong cửa sổ chạy web để dừng.
-
-Nếu dựng lại môi trường, cài thêm giao diện sau môi trường train:
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-web.txt
-```
+Báo cáo này dùng dữ liệu đã lưu. Không có bước huấn luyện hay suy luận mới khi mở web.

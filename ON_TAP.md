@@ -11,9 +11,9 @@
 | **Cho đi thẳng Gates → Rains** | [01/thu.py](01-tim-duong/thu.py) · `DIEM_GHE = []` | 1 | Quãng đường giảm từ 2.256,329 xuống 2.005,439 m. |
 | **Buộc ghé nhà sách trước chỗ ăn** | Khôi phục danh sách gốc, đặt `THEO_THU_TU = True` | 1 | Tăng lên 2.539,332 m. Chỉ đảo danh sách ở bài gốc không ép được thứ tự. |
 | **Chứng minh UCS là A* khi h = 0** | Khôi phục `THEO_THU_TU = False` và đặt `HE_SO_H = 0` | 1 | Cả ba cùng xét 25.604 trạng thái, quãng đường không đổi. |
-| **Đổi tiêu chí chọn mô hình** | [02/thu.py](02-phan-loai-da/thu.py) · đổi `XEP_THEO` giữa `"Accuracy"` và `"Macro-F1"`, giữ `"after"` | 2 | Dẫn đầu đổi từ ViT-B/16 sang YOLO26n-cls. |
-| **Tính recall cho một nhãn** | `NHAN = "mel"`, `MO_HINH = "ViT-B/16"`, `XEP_THEO = "Recall"` | 2 | Sau freezing, 45/102 ảnh mel đúng, 40 ảnh bị nhầm thành nv. |
-| **Thử đóng băng 50%** | [02/thu_train.py](02-phan-loai-da/thu_train.py) · `FREEZE = 0.50` | 4 | Với MobileNetV3-Small, tỷ lệ thực là 47,97%. Kiểm tra bias thay đổi sau bước cập nhật. |
+| **Đổi tiêu chí chọn mô hình** | [02/thu.py](02-phan-loai-da/thu.py) · đổi `XEP_THEO` giữa `"Accuracy"` và `"Macro-F1"`, giữ `"before"` (0%) | 2 | Dẫn đầu đổi từ ViT-B/16 sang Swin-T. |
+| **Tính recall cho một nhãn** | `NHAN = "mel"`, `MO_HINH = "ViT-B/16"`, `XEP_THEO = "Recall"` | 2 | Ở 0% nhận đúng 58/102 ảnh mel. Ở 80% nhận đúng 67/102 ảnh mel. |
+| **Thử đóng băng 50%** | [02/thu_train.py](02-phan-loai-da/thu_train.py) · `FREEZE = 0.50` | 4 | Với MobileNetV3-Small, 758.928/1.517.856 tham số backbone được giữ cố định. Kiểm tra bias thay đổi sau bước cập nhật. |
 | **Nếu có 2 người nói thật** | [03/thu.py](03-logic/thu.py) · `SO_NGUOI_NOI_THAT = 2` | 3 | Có 2 nghiệm, người gây sự cố có thể là John hoặc Susan. |
 | **Thay XOR bằng OR** | `DUNG_OR_THUONG = True` | 3 | Chỉ dòng Day = Night = 1 đổi từ 0 sang 1. |
 | **Đổi “mỗi người thích một con mèo” thành “có một con mèo mọi người đều thích”** | `CAU = "There is some cat that every person likes."` | 3 | Công thức bắt đầu bằng Exists thay vì Forall. |

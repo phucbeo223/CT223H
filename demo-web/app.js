@@ -4,7 +4,7 @@ const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n, places = 0) => Number(n).toLocaleString('vi-VN', { minimumFractionDigits: places, maximumFractionDigits: places });
-const state = { scenario: 'home_via_stops', algorithm: 'Astar_no_waypoints', metric: 'Accuracy', condition: 'after', model: 'ViT-B/16', sample: 0, sort: 'Accuracy_after_percent', descending: true, mapZoom: 1 };
+const state = { scenario: 'home_via_stops', algorithm: 'Astar_no_waypoints', metric: 'Accuracy', condition: 'before', model: 'ViT-B/16', sample: 0, sort: 'Accuracy_before_percent', descending: true, mapZoom: 1 };
 let currentPage = 'home', currentTab = 'overview', animationToken = 0, replayProgress = 1;
 const icons = {
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -81,7 +81,10 @@ function documentsPage() {
 
 function documentRows(topic) { return projects[topic].docs.map(([file,title,description])=>`<a class="document-row" href="${projects[topic].folder}/docs/${file}" target="_blank" rel="noopener"><span class="document-icon">${icon(file.endsWith('.py')?'code':file.endsWith('.csv')?'chart':'file')}</span><span class="document-info"><strong>${title}</strong><small>${description} · ${file}</small></span>${icon('external')}</a>`).join(''); }
 function topicDocs(topic) {
-  return `<div class="docs-grid"><section class="panel"><span class="eyebrow">TÀI LIỆU GỐC</span><h2>${topic==='route'?'Route Planning':'SkinCancerViT'}</h2>${documentRows(topic)}</section><div><section class="panel"><span class="eyebrow">CÁCH SỬ DỤNG</span><h3>Minh chứng cho phần trình bày</h3><p>Các liên kết mở file gốc đã sao chép vào gói web. Bạn có thể xem hoặc tải về để đối chiếu với số liệu hiển thị.</p><div class="highlight-box">${topic==='route'?'Cần trình bày cách giải? Mở lời giải đầy đủ và submission.py. Cần giải thích thời gian? Dùng comparison.csv cùng environment.json.':'Cần giải thích bộ chia và công thức huấn luyện? Mở hướng dẫn. Cần chứng minh so sánh cùng test? Mở verification và hai file provenance.'}</div><p class="table-note">Một số tài liệu giữ đường dẫn D:\\SkinCancerViT của máy tạo kết quả. Đây là thông tin nguồn trong bài gốc; tài nguyên hiển thị trên web đều dùng đường dẫn tương đối.</p></section><section class="panel"><h3>${topic==='route'?'Nguồn và phạm vi kiểm chứng':'Lưu ý khi đọc kết quả'}</h3><p>${topic==='route'?'Mã khung, UCS, dữ liệu bản đồ và grader có nguồn Stanford CS221. Log lưu 15,5/15,5 điểm công khai và 6 kiểm thử bổ sung; đây không phải điểm toàn bài hoặc kết quả chấm ẩn chính thức.':'Bảng trên web dùng bộ benchmark_8models_before_after. Không sử dụng tỷ lệ 97,35% trong README nguồn làm kết quả của các lượt thực nghiệm hiện tại. Cùng test không có nghĩa là mọi lượt train có điều kiện giống nhau.'}</p></section></div></div>${nextTopic(topic)}`;
+  if(topic==='skin') return `<section class="panel"><h2>Thực nghiệm HAM10000 · ${D.completedAt}</h2>
+    <p>Đối chiếu bảng 13 mô hình với 26 lượt trong <code>benchmark_801010</code>. Trong tệp so sánh, <code>before</code> là 0% và <code>after</code> là 80% đóng băng backbone. Tệp gốc dùng tỷ lệ 0–1, bảng so sánh dùng phần trăm.</p>
+    ${documentRows('skin')}</section>${nextTopic('skin')}`;
+  return `<div class="docs-grid"><section class="panel"><span class="eyebrow">TÀI LIỆU GỐC</span><h2>Route Planning</h2>${documentRows(topic)}</section><div><section class="panel"><span class="eyebrow">CÁCH SỬ DỤNG</span><h3>Minh chứng cho phần trình bày</h3><p>Các liên kết mở file gốc đã sao chép vào gói web. Bạn có thể xem hoặc tải về để đối chiếu với số liệu hiển thị.</p><div class="highlight-box">Cần trình bày cách giải? Mở lời giải đầy đủ và submission.py. Cần giải thích thời gian? Dùng comparison.csv cùng environment.json.</div></section><section class="panel"><h3>Nguồn và phạm vi kiểm chứng</h3><p>Mã khung, UCS, dữ liệu bản đồ và grader có nguồn Stanford CS221. Log lưu 15,5/15,5 điểm công khai và 6 kiểm thử bổ sung; đây không phải điểm toàn bài hoặc kết quả chấm ẩn chính thức.</p></section></div></div>${nextTopic(topic)}`;
 }
 function render(keepScroll=false) {
   animationToken++; replayProgress=1;
@@ -136,7 +139,7 @@ document.addEventListener('change',event=>{
   if(id==='scenario-select'||id==='algorithm-select'){state[id==='scenario-select'?'scenario':'algorithm']=value;render(true);$('#'+id).focus({preventScroll:true});}
   if(id==='metric-select'){state.metric=value;$('#comparison-chart').innerHTML=comparisonChart();}
   if(id==='model-select'){state.model=value;$('#matrix-content').innerHTML=matrixMarkup();$('#sample-content').innerHTML=sampleMarkup();$('#comparison-table').innerHTML=comparisonTable();}
-  if(id==='condition-select'){state.condition=value;$('#matrix-content').innerHTML=matrixMarkup();}
+  if(id==='condition-select'){state.condition=value;$('#matrix-content').innerHTML=matrixMarkup();$('#sample-content').innerHTML=sampleMarkup();}
   if(id==='sample-select'){state.sample=Number(value);$('#sample-content').innerHTML=sampleMarkup();}
 });
 document.addEventListener('keydown',event=>{

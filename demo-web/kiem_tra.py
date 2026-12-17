@@ -42,9 +42,9 @@ def check_skin():
             for key, field in [("Accuracy", "Accuracy"), ("Macro-F1", "Macro-F1"), ("Weighted-F1", "F1 (weighted)")]:
                 assert isclose(scores[key] * 100, model[f"{field}_{version}_percent"], abs_tol=0.0001), model["model"]
             if model["model"] == "ViT-B/16":
-                expected = (776, 84) if version == "before" else (794, 45)
+                expected = (826, 58) if version == "before" else (786, 67)
                 assert (correct, target["TP"]) == expected and target["support"] == 102
-    print("Đạt bài 02: Accuracy, Macro-F1, Weighted-F1 trên 16 ma trận và recall mel của ViT.")
+    print("Đạt bài 02: Accuracy, Macro-F1, Weighted-F1 trên 26 ma trận và recall mel của ViT.")
 
 
 def check_logic():

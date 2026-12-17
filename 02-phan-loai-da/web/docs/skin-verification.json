@@ -1,17 +1,67 @@
 {
-  "status": "PASS",
-  "models_each_version": 8,
-  "test_images_each_model": 990,
-  "same_test_image_membership_and_labels_before_and_after": true,
-  "excluded_90_10_and_non_990_test_splits": true,
-  "excluded_smoke_runs": true,
-  "excluded_yolo11_and_efficientnet_v2_l": true,
-  "counts": {
-    "charts_before": 7,
-    "charts_after": 7,
-    "paired_charts": 1,
-    "tables_before": 10,
-    "tables_after": 10
+  "benchmark": "benchmark_801010",
+  "completed_at": "17/12/2026 06:23",
+  "runs": 26,
+  "seed": 42,
+  "shared_split_fingerprint": "39fcaa4f24fff78ad1f133828090ead41004ab5f8bda0afc11c3c33add1032fe",
+  "split_file_sha256": {
+    "train": "8a090ba48b66925b4a8b7901b4d2812a21ee6a4af09caa2018d558dabd214a4b",
+    "validation": "29082520657b85751261c7afb92050f6bc1daab4ffae0f2f7bb75597f0a9a51e",
+    "test": "9e0b3959f553dcd5127e072df4ab0507c5181577a9c95b1e68cb37085e67d4f2"
   },
-  "test_membership_sha256": "275817a2bd0ec1d5c090b5e1e72efd6af417e9b2c4b059ba6f2bb1787f4c3e03"
+  "splits": {
+    "train": {
+      "images": 8020,
+      "classes": {
+        "bkl": 881,
+        "nv": 5368,
+        "df": 87,
+        "mel": 895,
+        "vasc": 110,
+        "bcc": 414,
+        "akiec": 265
+      }
+    },
+    "validation": {
+      "images": 1005,
+      "classes": {
+        "bkl": 108,
+        "df": 14,
+        "mel": 116,
+        "vasc": 15,
+        "bcc": 50,
+        "nv": 668,
+        "akiec": 34
+      }
+    },
+    "test": {
+      "images": 990,
+      "classes": {
+        "bkl": 110,
+        "df": 14,
+        "mel": 102,
+        "vasc": 17,
+        "bcc": 50,
+        "nv": 669,
+        "akiec": 28
+      }
+    }
+  },
+  "distinct_lesions": 7470,
+  "same_test_ids_and_labels": true,
+  "cross_split_overlap": false,
+  "verified_predictions": 25740,
+  "verified_freeze_digests": 13,
+  "recomputed_metrics": [
+    "Accuracy",
+    "Macro-F1",
+    "Precision (macro)",
+    "Recall (macro)",
+    "Specificity (macro)",
+    "F1 (weighted)",
+    "ROC-AUC (macro)",
+    "PR-AUC (macro)",
+    "AP (macro)"
+  ],
+  "metric_tolerance": 1e-06
 }

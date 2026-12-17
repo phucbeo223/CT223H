@@ -4,8 +4,8 @@
 MO_HINH = "ViT-B/16"  # Ví dụ: "YOLO26n-cls", "ResNet-50", "ConvNeXt V2-Tiny"
 NHAN = "mel"           # akiec, bcc, bkl, df, mel, nv, vasc
 XEP_THEO = "Macro-F1"  # Hoặc "Accuracy", "Weighted-F1", "Recall"
-PHIEN_BAN = "after"    # "before" hoặc "after" cho bảng xếp hạng
-TOP = 3                # Số mô hình cần in, từ 1 đến 8
+PHIEN_BAN = "before"   # "before" = 0%, "after" = 80% backbone
+TOP = 3                # Số mô hình cần in, từ 1 đến 13
 
 import json
 from pathlib import Path
@@ -48,9 +48,10 @@ if __name__ == "__main__":
     models = matrices[PHIEN_BAN]
     if MO_HINH not in models or not 1 <= TOP <= len(models):
         raise SystemExit(f"TOP từ 1 đến {len(models)}. Chọn mô hình trong {list(models)}.")
-    for condition in ("before", "after"):
+    levels = {"before": "0%", "after": "80%"}
+    for condition in levels:
         scores, c, correct, total, row = metrics(matrices[condition][MO_HINH], labels, NHAN)
-        print(f"{MO_HINH} | {condition} | {correct}/{total} ảnh đúng")
+        print(f"{MO_HINH} | đóng băng {levels[condition]} | {correct}/{total} ảnh đúng")
         print("  " + " | ".join(f"{key}: {scores[key]:.2%}" for key in ("Accuracy", "Macro-F1", "Weighted-F1")))
         print(f"  {NHAN}: TP={c['TP']} FP={c['FP']} FN={c['FN']} | Precision={c['precision']:.2%}"
               f" Recall={c['recall']:.2%} F1={c['f1']:.2%}")
@@ -60,6 +61,6 @@ if __name__ == "__main__":
     ranking = [(name, metrics(rows, labels, NHAN)[0][XEP_THEO]) for name, rows in models.items()]
     ranking.sort(key=lambda item: item[1], reverse=True)
     metric = f"Recall {NHAN}" if XEP_THEO == "Recall" else XEP_THEO
-    print(f"Top {TOP} theo {metric} ({PHIEN_BAN})")
+    print(f"Top {TOP} theo {metric} (đóng băng {levels[PHIEN_BAN]})")
     for name, score in ranking[:TOP]:
         print(f"  {name:25} {score:.2%}")

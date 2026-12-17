@@ -11,7 +11,7 @@ Mở [bảng tra nhanh](ON_TAP.md), sau đó chạy `CHAY_THU.bat` trên Windows
 | Thư mục | Mục tiêu | Kết quả chính |
 | --- | --- | --- |
 | [01-tim-duong](01-tim-duong/) | Tìm đường ngắn nhất có điểm ghé trên bản đồ Stanford bằng UCS và A*. | Tuyến Gates → Rains dài 2.256,329 m. A* xét 4.864 trạng thái, UCS xét 25.604. |
-| [02-phan-loai-da](02-phan-loai-da/) | So sánh 8 mô hình phân loại ảnh HAM10000 vào 7 nhóm. | ViT-B/16 phân loại đúng 794/990 ảnh ở lần chạy sau, đạt 80,20%. |
+| [02-phan-loai-da](02-phan-loai-da/) | So sánh 13 mô hình HAM10000 với 0% và 80% đóng băng backbone, hoàn tất 06:23 ngày 17/12/2026. | ViT-B/16 đúng 826/990 ảnh (83,43%). Swin-T dẫn đầu Macro-F1 (70,60%). |
 | [03-logic](03-logic/) | Biểu diễn câu bằng logic, suy luận và kiểm tra giả thiết. | Đạt 35/35 kiểm thử mã nguồn tại máy. Phần tự luận chưa chấm. |
 
 Mỗi thư mục có `web/` chứa giao diện, dữ liệu và tài liệu riêng, cùng `prepare.py` để xuất lại dữ liệu từ bài gốc. [demo-web](demo-web/) chứa điều hướng, giao diện chung và công cụ kiểm tra.
