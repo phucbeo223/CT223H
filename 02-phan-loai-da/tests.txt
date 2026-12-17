@@ -1,0 +1,114 @@
+test_auc_is_absent_when_a_test_class_is_missing (test_benchmark.BenchmarkTests.test_auc_is_absent_when_a_test_class_is_missing) ... .venv\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+ok
+test_csv_keeps_undefined_pr_auc_empty (test_benchmark.BenchmarkTests.test_csv_keeps_undefined_pr_auc_empty) ... .venv\Lib\site-packages\sklearn\metrics\_classification.py:534: UserWarning: A single label was found in 'y_true' and 'y_pred'. For the confusion matrix to have the correct shape, use the 'labels' parameter to pass all known labels.
+  warnings.warn(
+ok
+test_deadline_stops_before_any_model_update (test_benchmark.BenchmarkTests.test_deadline_stops_before_any_model_update) ... ok
+test_early_stopping_requires_meaningful_macro_f1_gain (test_benchmark.BenchmarkTests.test_early_stopping_requires_meaningful_macro_f1_gain) ... ok
+test_export_preserves_scores_labels_and_matrix_orientation (test_benchmark.BenchmarkTests.test_export_preserves_scores_labels_and_matrix_orientation) ... ok
+test_imbalanced_predictions_do_not_hide_poor_minority_recall (test_benchmark.BenchmarkTests.test_imbalanced_predictions_do_not_hide_poor_minority_recall) ... ok
+test_last_partial_accumulation_group_matches_full_batch (test_benchmark.BenchmarkTests.test_last_partial_accumulation_group_matches_full_batch) ... ok
+test_perfect_multiclass_diagnostic_metrics (test_benchmark.BenchmarkTests.test_perfect_multiclass_diagnostic_metrics) ... ok
+test_split_loader_rejects_shared_lesion_and_fingerprint_changes (test_benchmark.BenchmarkTests.test_split_loader_rejects_shared_lesion_and_fingerprint_changes) ... ok
+test_yolo_eval_returns_logits_not_probabilities (test_benchmark.BenchmarkTests.test_yolo_eval_returns_logits_not_probabilities) ... ok
+test_keras_resnet_checkpoint_loads_into_fresh_cpu_instance (test_legacy_models.LegacyModelTests.test_keras_resnet_checkpoint_loads_into_fresh_cpu_instance) ... ok
+02\SkinCancerViT\skincancer_vit\__init__.py
+{
+  "images": 80,
+  "splits": {
+    "train": {
+      "images": 64,
+      "lesions": 32,
+      "classes": {
+        "a": 32,
+        "b": 32
+      }
+    },
+    "validation": {
+      "images": 8,
+      "lesions": 4,
+      "classes": {
+        "a": 4,
+        "b": 4
+      }
+    },
+    "test": {
+      "images": 8,
+      "lesions": 4,
+      "classes": {
+        "a": 4,
+        "b": 4
+      }
+    }
+  }
+}
+test_missing_age_and_constant_age_remain_finite (test_local_data.LocalDataTests.test_missing_age_and_constant_age_remain_finite) ... ok
+test_missing_image_fails_before_training (test_local_data.LocalDataTests.test_missing_image_fails_before_training) ... ok
+Verified decoding of all 80 images.
+{
+  "images": 80,
+  "splits": {
+    "train": {
+      "images": 64,
+      "lesions": 32,
+      "classes": {
+        "a": 32,
+        "b": 32
+      }
+    },
+    "validation": {
+      "images": 8,
+      "lesions": 4,
+      "classes": {
+        "a": 4,
+        "b": 4
+      }
+    },
+    "test": {
+      "images": 8,
+      "lesions": 4,
+      "classes": {
+        "a": 4,
+        "b": 4
+      }
+    }
+  }
+}
+{
+  "images": 80,
+  "splits": {
+    "train": {
+      "images": 64,
+      "lesions": 32,
+      "classes": {
+        "a": 32,
+        "b": 32
+      }
+    },
+    "validation": {
+      "images": 8,
+      "lesions": 4,
+      "classes": {
+        "a": 4,
+        "b": 4
+      }
+    },
+    "test": {
+      "images": 8,
+      "lesions": 4,
+      "classes": {
+        "a": 4,
+        "b": 4
+      }
+    }
+  }
+}
+test_split_preserves_all_images_without_lesion_overlap (test_local_data.LocalDataTests.test_split_preserves_all_images_without_lesion_overlap) ... ok
+test_restored_epoch_matches_uninterrupted_next_update (test_training_state.TrainingStateTests.test_restored_epoch_matches_uninterrupted_next_update) ... ok
+test_weights_only_checkpoint_is_not_accepted_as_exact_resume (test_training_state.TrainingStateTests.test_weights_only_checkpoint_is_not_accepted_as_exact_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.643s
+
+OK

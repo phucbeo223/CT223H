@@ -1,0 +1,3 @@
+-r requirements-benchmark.txt
+keras==3.11.3
+efficientnet-pytorch==0.7.1

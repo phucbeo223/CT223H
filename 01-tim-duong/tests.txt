@@ -1,0 +1,11 @@
+test_disconnected_goal (test_project.RouteEdgeCases.test_disconnected_goal) ... ok
+test_missing_goal_tag (test_project.RouteEdgeCases.test_missing_goal_tag) ... ok
+test_multiple_goals_choose_cheaper_path (test_project.RouteEdgeCases.test_multiple_goals_choose_cheaper_path) ... ok
+test_one_stop_covers_two_tags_and_requires_return (test_project.RouteEdgeCases.test_one_stop_covers_two_tags_and_requires_return) ... ok
+test_start_already_satisfies_all (test_project.RouteEdgeCases.test_start_already_satisfies_all) ... ok
+test_unreachable_waypoint (test_project.RouteEdgeCases.test_unreachable_waypoint) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK

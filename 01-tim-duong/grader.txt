@@ -1,0 +1,316 @@
+01\route\grader.py:32: UserWarning: Must be using Python 3.12 
+
+  warnings.warn("Must be using Python 3.12 \n")
+========== START GRADING
+----- START PART 2a-1-basic: shortest path on small grid
+----- END PART 2a-1-basic [took 0:00:00.000238 (max allowed 1 seconds), 0.5/0.5 points]
+
+----- START PART 2a-2-basic: shortest path with multiple end locations
+----- END PART 2a-2-basic [took 0:00:00.010221 (max allowed 1 seconds), 0.5/0.5 points]
+
+----- START PART 2a-3-hidden: shortest path with larger grid
+----- END PART 2a-3-hidden [took 0:00:00.299883 (max allowed 1 seconds), ???/0.5 points (hidden test ungraded)]
+
+----- START PART 2a-4-basic: basic shortest path test case (2a-4)
+----- END PART 2a-4-basic [took 0:00:00.009983 (max allowed 1 seconds), 0.5/0.5 points]
+
+----- START PART 2a-5-basic: basic shortest path test case (2a-5)
+----- END PART 2a-5-basic [took 0:00:00.009929 (max allowed 1 seconds), 0.5/0.5 points]
+
+----- START PART 2a-6-basic: basic shortest path test case (2a-6)
+----- END PART 2a-6-basic [took 0:00:00.034346 (max allowed 1 seconds), 0.5/0.5 points]
+
+----- START PART 2a-7-hidden: hidden shortest path test case (2a-7)
+----- END PART 2a-7-hidden [took 0:00:00.075562 (max allowed 1 seconds), ???/0.5 points (hidden test ungraded)]
+
+----- START PART 2a-8-hidden: hidden shortest path test case (2a-8)
+----- END PART 2a-8-hidden [took 0:00:00.074764 (max allowed 1 seconds), ???/0.5 points (hidden test ungraded)]
+
+----- START PART 2b-custom: customized shortest path through Stanford
+Location 5060846126 tags:[label=5060846126 landmark=gates]; done:[]
+Location 5553140614 tags:[label=5553140614 barrier=bollard bicycle=yes bollard=rising bus=yes foot=yes motor_vehicle=private tourist_bus=no]; done:[]
+Location 6333452715 tags:[label=6333452715 crossing=unmarked highway=crossing kerb=lowered]; done:[]
+Location 6333452714 tags:[label=6333452714]; done:[]
+Location 6502805181 tags:[label=6502805181]; done:[]
+Location 8480490349 tags:[label=8480490349]; done:[]
+Location 6524008581 tags:[label=6524008581]; done:[]
+Location 6524008659 tags:[label=6524008659 crossing=uncontrolled highway=crossing kerb=lowered tactile_paving=yes]; done:[]
+Location 65682762 tags:[label=65682762]; done:[]
+Location 6925108720 tags:[label=6925108720]; done:[]
+Location 689475870 tags:[label=689475870]; done:[]
+Location 2674894535 tags:[label=2674894535 direction=forward highway=stop stop=minor traffic_sign=stop]; done:[]
+Location 288210016 tags:[label=288210016 crossing=marked highway=crossing tactile_paving=yes]; done:[]
+Location 340335096 tags:[label=340335096 crossing=marked highway=crossing tactile_paving=yes]; done:[]
+Location 2674894539 tags:[label=2674894539 direction=forward highway=stop stop=minor traffic_sign=stop]; done:[]
+Location 847415730 tags:[label=847415730 crossing=uncontrolled highway=crossing kerb=lowered tactile_paving=no]; done:[]
+Location 2674894544 tags:[label=2674894544]; done:[]
+Location 6554160710 tags:[label=6554160710 crossing=uncontrolled highway=crossing kerb=lowered tactile_paving=yes]; done:[]
+Location 8760468042 tags:[label=8760468042]; done:[]
+Location 8760468031 tags:[label=8760468031]; done:[]
+Location 6554160711 tags:[label=6554160711 crossing=uncontrolled highway=crossing kerb=lowered]; done:[]
+Location 2674894547 tags:[label=2674894547 direction=forward highway=stop traffic_sign=stop]; done:[]
+Location 6883032677 tags:[label=6883032677 bus=yes name=Roth Way & Quarry Road Extension network=Marguerite operator=Stanford University public_transport=stop_position]; done:[]
+Location 4913257351 tags:[label=4913257351]; done:[]
+Location 6555887269 tags:[label=6555887269 crossing=uncontrolled highway=crossing kerb=lowered]; done:[]
+Location 8760468036 tags:[label=8760468036]; done:[]
+Location 6555887268 tags:[label=6555887268 crossing=uncontrolled highway=crossing kerb=lowered]; done:[]
+Location 6883032679 tags:[label=6883032679 bus=yes name=Medical School network=Marguerite operator=Stanford University public_transport=stop_position]; done:[]
+Location 6883032680 tags:[label=6883032680 bus=yes name=Quarry Extension Mid-block network=Marguerite operator=Stanford University public_transport=stop_position]; done:[]
+Location 6725771058 tags:[label=6725771058]; done:[]
+Location 2572526578 tags:[label=2572526578]; done:[]
+Location 6648372016 tags:[label=6648372016 bus=yes name=Stanford Medical Center network=Marguerite;SHC operator=Stanford University public_transport=stop_position]; done:[]
+Location 6648372017 tags:[label=6648372017 bus=yes name=Stanford Medical Center network=Marguerite operator=Stanford University public_transport=stop_position]; done:[]
+Location 952926008 tags:[label=952926008 barrier=bollard]; done:[]
+Location 314071075 tags:[label=314071075]; done:[]
+Location 314071067 tags:[label=314071067]; done:[]
+Location 6555883228 tags:[label=6555883228 crossing=uncontrolled highway=crossing kerb=lowered]; done:[]
+Location 314071068 tags:[label=314071068 landmark=cantor_arts_center amenity=food]; done:[]
+Total distance: 659.1519815997408
+----- END PART 2b-custom [took 0:00:01.663686 (max allowed 10 seconds), 0/0 points]
+
+----- START PART 3a-1-basic: shortest path on small grid with 1 waypoint
+----- END PART 3a-1-basic [took 0:00:00.000980 (max allowed 3 seconds), 0.5/0.5 points]
+
+----- START PART 3a-2-basic: shortest path on medium grid with 2 waypoints
+----- END PART 3a-2-basic [took 0:00:00.037172 (max allowed 3 seconds), 0.5/0.5 points]
+
+----- START PART 3a-3-basic: shortest path with 3 waypoints and some locations covering multiple waypoints
+----- END PART 3a-3-basic [took 0:00:00.000134 (max allowed 3 seconds), 0.5/0.5 points]
+
+----- START PART 3a-4-basic: shortest path with 3 waypoints and start location covering some waypoints
+----- END PART 3a-4-basic [took 0:00:00.000083 (max allowed 3 seconds), 0.5/0.5 points]
+
+----- START PART 3a-5-hidden: shortest path with 4 waypoints and multiple end locations
+----- END PART 3a-5-hidden [took 0:00:02.038973 (max allowed 3 seconds), ???/1 points (hidden test ungraded)]
+
+----- START PART 3a-6-basic: basic waypoints test case (3a-4)
+----- END PART 3a-6-basic [took 0:00:00.097947 (max allowed 3 seconds), 0.5/0.5 points]
+
+----- START PART 3a-7-basic: basic waypoints test case (3a-5)
+----- END PART 3a-7-basic [took 0:00:01.033411 (max allowed 3 seconds), 0.5/0.5 points]
+
+----- START PART 3a-8-basic: basic waypoints test case (3a-6)
+----- END PART 3a-8-basic [took 0:00:01.974886 (max allowed 3 seconds), 1/1 points]
+
+----- START PART 3a-9-hidden: hidden waypoints test case (3a-7)
+----- END PART 3a-9-hidden [took 0:00:01.107515 (max allowed 3 seconds), ???/0.5 points (hidden test ungraded)]
+
+----- START PART 3a-10-hidden: hidden waypoints test case (3a-8)
+----- END PART 3a-10-hidden [took 0:00:01.059810 (max allowed 3 seconds), ???/0.5 points (hidden test ungraded)]
+
+----- START PART 3a-11-hidden: hidden waypoints test case (3a-9)
+----- END PART 3a-11-hidden [took 0:00:02.369169 (max allowed 5 seconds), ???/1 points (hidden test ungraded)]
+
+----- START PART 3c-custom: customized shortest path with waypoints through Stanford
+Location 5060846126 tags:[label=5060846126 landmark=gates]; done:[]
+Location 6333452711 tags:[label=6333452711 crossing=unmarked highway=crossing]; done:[]
+Location 6332447365 tags:[label=6332447365]; done:[]
+Location 6332447368 tags:[label=6332447368]; done:[]
+Location 6332447370 tags:[label=6332447370]; done:[]
+Location 5060846123 tags:[label=5060846123]; done:[]
+Location 5060846124 tags:[label=5060846124]; done:[]
+Location 5758204499 tags:[label=5758204499]; done:[]
+Location 5758204498 tags:[label=5758204498]; done:[]
+Location 5758204495 tags:[label=5758204495]; done:[]
+Location 5758204496 tags:[label=5758204496]; done:[]
+Location 5758204497 tags:[label=5758204497]; done:[]
+Location 6527889831 tags:[label=6527889831]; done:[]
+Location 6527889829 tags:[label=6527889829]; done:[]
+Location 344843743 tags:[label=344843743 barrier=bollard bicycle=yes foot=yes motor_vehicle=private]; done:[]
+Location 6239360759 tags:[label=6239360759]; done:[]
+Location 4960607299 tags:[label=4960607299]; done:[]
+Location 256568494 tags:[label=256568494]; done:[]
+Location 6467577624 tags:[label=6467577624]; done:[]
+Location 6467577623 tags:[label=6467577623]; done:[]
+Location 6467634242 tags:[label=6467634242]; done:[]
+Location 302116579 tags:[label=302116579]; done:[]
+Location 6467634240 tags:[label=6467634240]; done:[]
+Location 302116580 tags:[label=302116580]; done:[]
+Location 6467634241 tags:[label=6467634241]; done:[]
+Location 354736693 tags:[label=354736693]; done:[]
+Location 5648594174 tags:[label=5648594174]; done:[]
+Location 6538294581 tags:[label=6538294581]; done:[]
+Location 5648594214 tags:[label=5648594214]; done:[]
+Location 6467577615 tags:[label=6467577615]; done:[]
+Location 2923614071 tags:[label=2923614071]; done:[]
+Location 2923614075 tags:[label=2923614075]; done:[]
+Location 5648594169 tags:[label=5648594169]; done:[]
+Location 2923614077 tags:[label=2923614077]; done:[]
+Location 6467594633 tags:[label=6467594633]; done:[]
+Location 2923614078 tags:[label=2923614078]; done:[]
+Location 354798545 tags:[label=354798545]; done:[]
+Location 5555812032 tags:[label=5555812032]; done:[]
+Location 5555812031 tags:[label=5555812031]; done:[]
+Location 6467594663 tags:[label=6467594663]; done:[]
+Location 5969777510 tags:[label=5969777510]; done:[]
+Location 5969777511 tags:[label=5969777511]; done:[]
+Location 354798544 tags:[label=354798544]; done:[]
+Location 2923614073 tags:[label=2923614073]; done:[]
+Location 5555811992 tags:[label=5555811992]; done:[]
+Location 2923614083 tags:[label=2923614083]; done:[]
+Location 5555811989 tags:[label=5555811989]; done:[]
+Location 2411240427 tags:[label=2411240427 landmark=coupa_green_library amenity=food landmark=green_library]; done:[amenity=food]
+Location 2411240398 tags:[label=2411240398]; done:[amenity=food]
+Location 6544470146 tags:[label=6544470146]; done:[amenity=food]
+Location 6544470145 tags:[label=6544470145]; done:[amenity=food]
+Location 6544470144 tags:[label=6544470144]; done:[amenity=food]
+Location 6544470143 tags:[label=6544470143]; done:[amenity=food]
+Location 6544470142 tags:[label=6544470142]; done:[amenity=food]
+Location 6226323549 tags:[label=6226323549]; done:[amenity=food]
+Location 5555811938 tags:[label=5555811938 barrier=bollard]; done:[amenity=food]
+Location 4039321178 tags:[label=4039321178]; done:[amenity=food]
+Location 4039321177 tags:[label=4039321177]; done:[amenity=food]
+Location 5555785602 tags:[label=5555785602]; done:[amenity=food]
+Location 5555811977 tags:[label=5555811977]; done:[amenity=food]
+Location 5555811926 tags:[label=5555811926]; done:[amenity=food]
+Location 4039321176 tags:[label=4039321176]; done:[amenity=food]
+Location 5060845998 tags:[label=5060845998]; done:[amenity=food]
+Location 4039321172 tags:[label=4039321172]; done:[amenity=food]
+Location 5060845999 tags:[label=5060845999]; done:[amenity=food]
+Location 5555785595 tags:[label=5555785595]; done:[amenity=food]
+Location 5555785593 tags:[label=5555785593]; done:[amenity=food]
+Location 4972966745 tags:[label=4972966745]; done:[amenity=food]
+Location 256568151 tags:[label=256568151]; done:[amenity=food]
+Location 256568108 tags:[label=256568108]; done:[amenity=food]
+Location 5555811994 tags:[label=5555811994]; done:[amenity=food]
+Location 256566858 tags:[label=256566858]; done:[amenity=food]
+Location 256566856 tags:[label=256566856 barrier=bollard]; done:[amenity=food]
+Location 256566855 tags:[label=256566855]; done:[amenity=food]
+Location 256566854 tags:[label=256566854 crossing=uncontrolled highway=crossing kerb=lowered]; done:[amenity=food]
+Location 5555785613 tags:[label=5555785613 landmark=bookstore]; done:[amenity=food landmark=bookstore]
+Location 256566854 tags:[label=256566854 crossing=uncontrolled highway=crossing kerb=lowered]; done:[amenity=food landmark=bookstore]
+Location 256566855 tags:[label=256566855]; done:[amenity=food landmark=bookstore]
+Location 256566856 tags:[label=256566856 barrier=bollard]; done:[amenity=food landmark=bookstore]
+Location 256566858 tags:[label=256566858]; done:[amenity=food landmark=bookstore]
+Location 256567001 tags:[label=256567001]; done:[amenity=food landmark=bookstore]
+Location 256567140 tags:[label=256567140]; done:[amenity=food landmark=bookstore]
+Location 5555785620 tags:[label=5555785620]; done:[amenity=food landmark=bookstore]
+Location 340332294 tags:[label=340332294]; done:[amenity=food landmark=bookstore]
+Location 256567000 tags:[label=256567000]; done:[amenity=food landmark=bookstore]
+Location 340335602 tags:[label=340335602]; done:[amenity=food landmark=bookstore]
+Location 340335629 tags:[label=340335629]; done:[amenity=food landmark=bookstore]
+Location 5555785608 tags:[label=5555785608 barrier=bollard bicycle=yes foot=yes]; done:[amenity=food landmark=bookstore]
+Location 256567058 tags:[label=256567058]; done:[amenity=food landmark=bookstore]
+Location 2674894504 tags:[label=2674894504]; done:[amenity=food landmark=bookstore]
+Location 65484368 tags:[label=65484368]; done:[amenity=food landmark=bookstore]
+Location 5555785606 tags:[label=5555785606 crossing=uncontrolled highway=crossing kerb=lowered]; done:[amenity=food landmark=bookstore]
+Location 256558464 tags:[label=256558464]; done:[amenity=food landmark=bookstore]
+Location 4934469298 tags:[label=4934469298 crossing=uncontrolled crossing:island=no highway=crossing kerb=lowered tactile_paving=yes]; done:[amenity=food landmark=bookstore]
+Location 6334183013 tags:[label=6334183013 direction=backward highway=stop traffic_sign=stop]; done:[amenity=food landmark=bookstore]
+Location 5555812010 tags:[label=5555812010 crossing=uncontrolled crossing:island=no highway=crossing kerb=lowered tactile_paving=yes]; done:[amenity=food landmark=bookstore]
+Location 256558438 tags:[label=256558438 highway=stop stop=all]; done:[amenity=food landmark=bookstore]
+Location 340333269 tags:[label=340333269 crossing=uncontrolled crossing:island=no highway=crossing kerb=lowered tactile_paving=yes]; done:[amenity=food landmark=bookstore]
+Location 6334183015 tags:[label=6334183015 direction=forward highway=stop traffic_sign=stop]; done:[amenity=food landmark=bookstore]
+Location 5555812009 tags:[label=5555812009]; done:[amenity=food landmark=bookstore]
+Location 340333103 tags:[label=340333103]; done:[amenity=food landmark=bookstore]
+Location 340333270 tags:[label=340333270]; done:[amenity=food landmark=bookstore]
+Location 5819724934 tags:[label=5819724934]; done:[amenity=food landmark=bookstore]
+Location 956657606 tags:[label=956657606 barrier=bollard golf_cart=yes motor_vehicle=no]; done:[amenity=food landmark=bookstore]
+Location 2674894501 tags:[label=2674894501 direction=backward highway=stop traffic_sign=stop]; done:[amenity=food landmark=bookstore]
+Location 287480632 tags:[label=287480632 highway=stop stop=all]; done:[amenity=food landmark=bookstore]
+Location 2674894499 tags:[label=2674894499 direction=forward highway=stop traffic_sign=stop]; done:[amenity=food landmark=bookstore]
+Location 2571160874 tags:[label=2571160874]; done:[amenity=food landmark=bookstore]
+Location 256568846 tags:[label=256568846]; done:[amenity=food landmark=bookstore]
+Location 287980668 tags:[label=287980668]; done:[amenity=food landmark=bookstore]
+Location 2571160871 tags:[label=2571160871]; done:[amenity=food landmark=bookstore]
+Location 5676640995 tags:[label=5676640995 crossing=uncontrolled highway=crossing kerb=lowered tactile_paving=yes]; done:[amenity=food landmark=bookstore]
+Location 4192544218 tags:[label=4192544218]; done:[amenity=food landmark=bookstore]
+Location 4192544217 tags:[label=4192544217]; done:[amenity=food landmark=bookstore]
+Location 4192547124 tags:[label=4192547124]; done:[amenity=food landmark=bookstore]
+Location 6212885420 tags:[label=6212885420]; done:[amenity=food landmark=bookstore]
+Location 5058131177 tags:[label=5058131177 crossing=uncontrolled highway=crossing kerb=lowered tactile_paving=yes]; done:[amenity=food landmark=bookstore]
+Location 6212885445 tags:[label=6212885445 barrier=kerb kerb=flush tactile_paving=yes]; done:[amenity=food landmark=bookstore]
+Location 6212885446 tags:[label=6212885446 barrier=kerb kerb=flush tactile_paving=yes]; done:[amenity=food landmark=bookstore]
+Location 4192547126 tags:[label=4192547126 crossing=uncontrolled highway=crossing kerb=lowered tactile_paving=yes]; done:[amenity=food landmark=bookstore]
+Location 6212885410 tags:[label=6212885410 barrier=kerb kerb=lowered tactile_paving=yes]; done:[amenity=food landmark=bookstore]
+Location 4583456989 tags:[label=4583456989]; done:[amenity=food landmark=bookstore]
+Location 5555999876 tags:[label=5555999876]; done:[amenity=food landmark=bookstore]
+Location 1783082064 tags:[label=1783082064]; done:[amenity=food landmark=bookstore]
+Location 1783082038 tags:[label=1783082038]; done:[amenity=food landmark=bookstore]
+Location 1783082023 tags:[label=1783082023]; done:[amenity=food landmark=bookstore]
+Location 1783082012 tags:[label=1783082012]; done:[amenity=food landmark=bookstore]
+Location 1783082005 tags:[label=1783082005]; done:[amenity=food landmark=bookstore]
+Location 1783082001 tags:[label=1783082001]; done:[amenity=food landmark=bookstore]
+Location 1783081995 tags:[label=1783081995]; done:[amenity=food landmark=bookstore]
+Location 1783081990 tags:[label=1783081990]; done:[amenity=food landmark=bookstore]
+Location 1783081988 tags:[label=1783081988]; done:[amenity=food landmark=bookstore]
+Location 1783081984 tags:[label=1783081984]; done:[amenity=food landmark=bookstore]
+Location 1783081982 tags:[label=1783081982]; done:[amenity=food landmark=bookstore]
+Location 1783081980 tags:[label=1783081980]; done:[amenity=food landmark=bookstore]
+Location 1783081978 tags:[label=1783081978]; done:[amenity=food landmark=bookstore]
+Location 1783081974 tags:[label=1783081974]; done:[amenity=food landmark=bookstore]
+Location 1783081962 tags:[label=1783081962]; done:[amenity=food landmark=bookstore]
+Location 1783081945 tags:[label=1783081945]; done:[amenity=food landmark=bookstore]
+Location 1783081924 tags:[label=1783081924]; done:[amenity=food landmark=bookstore]
+Location 1783081907 tags:[label=1783081907]; done:[amenity=food landmark=bookstore]
+Location 1783081873 tags:[label=1783081873]; done:[amenity=food landmark=bookstore]
+Location 1783081825 tags:[label=1783081825]; done:[amenity=food landmark=bookstore]
+Location 1783081781 tags:[label=1783081781]; done:[amenity=food landmark=bookstore]
+Location 1783081759 tags:[label=1783081759]; done:[amenity=food landmark=bookstore]
+Location 1783081724 tags:[label=1783081724]; done:[amenity=food landmark=bookstore]
+Location 1783081709 tags:[label=1783081709]; done:[amenity=food landmark=bookstore]
+Location 1783081696 tags:[label=1783081696]; done:[amenity=food landmark=bookstore]
+Location 1783081680 tags:[label=1783081680]; done:[amenity=food landmark=bookstore]
+Location 4159988987 tags:[label=4159988987]; done:[amenity=food landmark=bookstore]
+Location 4159988988 tags:[label=4159988988]; done:[amenity=food landmark=bookstore]
+Location 4159990489 tags:[label=4159990489]; done:[amenity=food landmark=bookstore]
+Location 4159990490 tags:[label=4159990490]; done:[amenity=food landmark=bookstore]
+Location 4159990491 tags:[label=4159990491]; done:[amenity=food landmark=bookstore]
+Location 4159990492 tags:[label=4159990492]; done:[amenity=food landmark=bookstore]
+Location 4159990493 tags:[label=4159990493]; done:[amenity=food landmark=bookstore]
+Location 4159990505 tags:[label=4159990505]; done:[amenity=food landmark=bookstore]
+Location 4159990507 tags:[label=4159990507]; done:[amenity=food landmark=bookstore]
+Location 4159990494 tags:[label=4159990494]; done:[amenity=food landmark=bookstore]
+Location 4159990495 tags:[label=4159990495 landmark=rains]; done:[amenity=food landmark=bookstore]
+Total distance: 2256.329430440279
+----- END PART 3c-custom [took 0:00:02.215906 (max allowed 10 seconds), 0/0 points]
+
+----- START PART 4a-1-basic: A* shortest path on small grid
+----- END PART 4a-1-basic [took 0:00:00.000413 (max allowed 1 seconds), 1/1 points]
+
+----- START PART 4a-2-basic: A* shortest path with multiple end locations
+----- END PART 4a-2-basic [took 0:00:00.015820 (max allowed 1 seconds), 1/1 points]
+
+----- START PART 4a-3-basic: A* with nontrivial heuristic on Stanford map
+----- END PART 4a-3-basic [took 0:00:00.079532 (max allowed 2 seconds), 1/1 points]
+
+----- START PART 4a-4-hidden: A* shortest path with larger grid
+----- END PART 4a-4-hidden [took 0:00:00.324448 (max allowed 2 seconds), ???/2 points (hidden test ungraded)]
+
+----- START PART 4b-heuristic-1-basic: basic straight line heuristic unit test
+----- END PART 4b-heuristic-1-basic [took 0:00:00.000260 (max allowed 1 seconds), 0.5/0.5 points]
+
+----- START PART 4b-heuristic-2-hidden: hidden straight line heuristic unit test
+----- END PART 4b-heuristic-2-hidden [took 0:00:00.095522 (max allowed 1 seconds), ???/0.5 points (hidden test ungraded)]
+
+----- START PART 4b-astar-1-basic: basic straight line heuristic A* on Stanford map (4b-astar-1)
+----- END PART 4b-astar-1-basic [took 0:00:00.005085 (max allowed 2 seconds), 0.5/0.5 points]
+
+----- START PART 4b-astar-2-basic: basic straight line heuristic A* on Stanford map (4b-astar-2)
+----- END PART 4b-astar-2-basic [took 0:00:00.053936 (max allowed 2 seconds), 1/1 points]
+
+----- START PART 4b-astar-3-hidden: hidden straight line heuristic A* on Stanford map (4b-astar-3)
+----- END PART 4b-astar-3-hidden [took 0:00:00.013064 (max allowed 2 seconds), ???/0.5 points (hidden test ungraded)]
+
+----- START PART 4b-astar-4-hidden: hidden straight line heuristic A* on Stanford map (4b-astar-4)
+----- END PART 4b-astar-4-hidden [took 0:00:00.024656 (max allowed 2 seconds), ???/1 points (hidden test ungraded)]
+
+----- START PART 4c-heuristic-1-basic: basic no waypoints heuristic unit test
+----- END PART 4c-heuristic-1-basic [took 0:00:00.095844 (max allowed 2 seconds), 1/1 points]
+
+----- START PART 4c-heuristic-1-hidden: hidden no waypoints heuristic unit test w/ multiple end locations
+----- END PART 4c-heuristic-1-hidden [took 0:00:00.117169 (max allowed 2 seconds), ???/1 points (hidden test ungraded)]
+
+----- START PART 4c-astar-1-basic: basic no waypoints heuristic A* on Stanford map (4c-astar-1)
+----- END PART 4c-astar-1-basic [took 0:00:01.081495 (max allowed 2 seconds), 1.5/1.5 points]
+
+----- START PART 4c-astar-2-basic: basic no waypoints heuristic A* on Stanford map (4c-astar-2)
+----- END PART 4c-astar-2-basic [took 0:00:00.082364 (max allowed 2 seconds), 1.5/1.5 points]
+
+----- START PART 4c-astar-3-hidden: hidden no waypoints heuristic A* on Stanford map (4c-astar-3)
+----- END PART 4c-astar-3-hidden [took 0:00:02.645379 (max allowed 10 seconds), ???/3 points (hidden test ungraded)]
+
+Note that the hidden test cases do not check for correctness.
+They are provided for you to verify that the functions do not crash and run within the time limit.
+Points for these parts not assigned by the grader (indicated by "--").
+========== END GRADING [15.5/15.5 points + 0/0 extra credit]

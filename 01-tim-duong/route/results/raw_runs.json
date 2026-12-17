@@ -1,0 +1,272 @@
+[
+  {
+    "scenario": "nearest_food",
+    "algorithm": "UCS",
+    "repeat": 1,
+    "setup_ms": 0.000200001522898674,
+    "search_ms": 8.076499914750457,
+    "total_ms": 8.076699916273355,
+    "states": 1810,
+    "distance_m": 659.1519815997408
+  },
+  {
+    "scenario": "nearest_food",
+    "algorithm": "UCS",
+    "repeat": 2,
+    "setup_ms": 0.0004998873919248581,
+    "search_ms": 7.4136999901384115,
+    "total_ms": 7.414199877530336,
+    "states": 1810,
+    "distance_m": 659.1519815997408
+  },
+  {
+    "scenario": "nearest_food",
+    "algorithm": "UCS",
+    "repeat": 3,
+    "setup_ms": 0.000200001522898674,
+    "search_ms": 7.050700020045042,
+    "total_ms": 7.050900021567941,
+    "states": 1810,
+    "distance_m": 659.1519815997408
+  },
+  {
+    "scenario": "nearest_food",
+    "algorithm": "Astar_straight",
+    "repeat": 1,
+    "setup_ms": 0.6613999139517546,
+    "search_ms": 6.122200051322579,
+    "total_ms": 6.783599965274334,
+    "states": 405,
+    "distance_m": 659.1519815997408
+  },
+  {
+    "scenario": "nearest_food",
+    "algorithm": "Astar_straight",
+    "repeat": 2,
+    "setup_ms": 0.869999872520566,
+    "search_ms": 3.6295000463724136,
+    "total_ms": 4.49949991889298,
+    "states": 405,
+    "distance_m": 659.1519815997408
+  },
+  {
+    "scenario": "nearest_food",
+    "algorithm": "Astar_straight",
+    "repeat": 3,
+    "setup_ms": 0.4026000387966633,
+    "search_ms": 3.2581000123173,
+    "total_ms": 3.660700051113963,
+    "states": 405,
+    "distance_m": 659.1519815997408
+  },
+  {
+    "scenario": "nearest_food",
+    "algorithm": "Astar_no_waypoints",
+    "repeat": 1,
+    "setup_ms": 34.0954998973757,
+    "search_ms": 0.29150000773370266,
+    "total_ms": 34.386999905109406,
+    "states": 38,
+    "distance_m": 659.1519815997408
+  },
+  {
+    "scenario": "nearest_food",
+    "algorithm": "Astar_no_waypoints",
+    "repeat": 2,
+    "setup_ms": 26.534900069236755,
+    "search_ms": 0.6173998117446899,
+    "total_ms": 27.152299880981445,
+    "states": 38,
+    "distance_m": 659.1519815997408
+  },
+  {
+    "scenario": "nearest_food",
+    "algorithm": "Astar_no_waypoints",
+    "repeat": 3,
+    "setup_ms": 26.699800044298172,
+    "search_ms": 0.2661000471562147,
+    "total_ms": 26.965900091454387,
+    "states": 38,
+    "distance_m": 659.1519815997408
+  },
+  {
+    "scenario": "home_via_stops",
+    "algorithm": "UCS",
+    "repeat": 1,
+    "setup_ms": 0.001100124791264534,
+    "search_ms": 139.227099949494,
+    "total_ms": 139.22820007428527,
+    "states": 25604,
+    "distance_m": 2256.329430440279
+  },
+  {
+    "scenario": "home_via_stops",
+    "algorithm": "UCS",
+    "repeat": 2,
+    "setup_ms": 0.000400003045797348,
+    "search_ms": 151.26010007224977,
+    "total_ms": 151.26050007529557,
+    "states": 25604,
+    "distance_m": 2256.329430440279
+  },
+  {
+    "scenario": "home_via_stops",
+    "algorithm": "UCS",
+    "repeat": 3,
+    "setup_ms": 0.000400003045797348,
+    "search_ms": 141.90989988856018,
+    "total_ms": 141.91029989160597,
+    "states": 25604,
+    "distance_m": 2256.329430440279
+  },
+  {
+    "scenario": "home_via_stops",
+    "algorithm": "Astar_straight",
+    "repeat": 1,
+    "setup_ms": 0.6311999168246984,
+    "search_ms": 59.99030009843409,
+    "total_ms": 60.62150001525879,
+    "states": 8477,
+    "distance_m": 2256.329430440279
+  },
+  {
+    "scenario": "home_via_stops",
+    "algorithm": "Astar_straight",
+    "repeat": 2,
+    "setup_ms": 0.5008999723941088,
+    "search_ms": 58.415899984538555,
+    "total_ms": 58.916799956932664,
+    "states": 8477,
+    "distance_m": 2256.329430440279
+  },
+  {
+    "scenario": "home_via_stops",
+    "algorithm": "Astar_straight",
+    "repeat": 3,
+    "setup_ms": 0.46810018830001354,
+    "search_ms": 73.82039981894195,
+    "total_ms": 74.28850000724196,
+    "states": 8477,
+    "distance_m": 2256.329430440279
+  },
+  {
+    "scenario": "home_via_stops",
+    "algorithm": "Astar_no_waypoints",
+    "repeat": 1,
+    "setup_ms": 27.328700060024858,
+    "search_ms": 31.613799976184964,
+    "total_ms": 58.94250003620982,
+    "states": 4864,
+    "distance_m": 2256.329430440279
+  },
+  {
+    "scenario": "home_via_stops",
+    "algorithm": "Astar_no_waypoints",
+    "repeat": 2,
+    "setup_ms": 28.18429982289672,
+    "search_ms": 33.759000012651086,
+    "total_ms": 61.943299835547805,
+    "states": 4864,
+    "distance_m": 2256.329430440279
+  },
+  {
+    "scenario": "home_via_stops",
+    "algorithm": "Astar_no_waypoints",
+    "repeat": 3,
+    "setup_ms": 25.882000103592873,
+    "search_ms": 48.666900023818016,
+    "total_ms": 74.54890012741089,
+    "states": 4864,
+    "distance_m": 2256.329430440279
+  },
+  {
+    "scenario": "library_via_stops",
+    "algorithm": "UCS",
+    "repeat": 1,
+    "setup_ms": 0.001300126314163208,
+    "search_ms": 31.550100073218346,
+    "total_ms": 31.55140019953251,
+    "states": 6252,
+    "distance_m": 1317.0270711995156
+  },
+  {
+    "scenario": "library_via_stops",
+    "algorithm": "UCS",
+    "repeat": 2,
+    "setup_ms": 0.000200001522898674,
+    "search_ms": 29.871799983084202,
+    "total_ms": 29.8719999846071,
+    "states": 6252,
+    "distance_m": 1317.0270711995156
+  },
+  {
+    "scenario": "library_via_stops",
+    "algorithm": "UCS",
+    "repeat": 3,
+    "setup_ms": 0.000400003045797348,
+    "search_ms": 27.936500031501055,
+    "total_ms": 27.936900034546852,
+    "states": 6252,
+    "distance_m": 1317.0270711995156
+  },
+  {
+    "scenario": "library_via_stops",
+    "algorithm": "Astar_straight",
+    "repeat": 1,
+    "setup_ms": 0.5518000107258558,
+    "search_ms": 13.961800141260028,
+    "total_ms": 14.513600151985884,
+    "states": 1763,
+    "distance_m": 1317.0270711995156
+  },
+  {
+    "scenario": "library_via_stops",
+    "algorithm": "Astar_straight",
+    "repeat": 2,
+    "setup_ms": 0.47109997831285,
+    "search_ms": 12.374300044029951,
+    "total_ms": 12.845400022342801,
+    "states": 1763,
+    "distance_m": 1317.0270711995156
+  },
+  {
+    "scenario": "library_via_stops",
+    "algorithm": "Astar_straight",
+    "repeat": 3,
+    "setup_ms": 0.5256000440567732,
+    "search_ms": 12.06930004991591,
+    "total_ms": 12.594900093972683,
+    "states": 1763,
+    "distance_m": 1317.0270711995156
+  },
+  {
+    "scenario": "library_via_stops",
+    "algorithm": "Astar_no_waypoints",
+    "repeat": 1,
+    "setup_ms": 42.06130001693964,
+    "search_ms": 7.562299957498908,
+    "total_ms": 49.62359997443855,
+    "states": 1077,
+    "distance_m": 1317.0270711995156
+  },
+  {
+    "scenario": "library_via_stops",
+    "algorithm": "Astar_no_waypoints",
+    "repeat": 2,
+    "setup_ms": 25.696299970149994,
+    "search_ms": 7.950900122523308,
+    "total_ms": 33.6472000926733,
+    "states": 1077,
+    "distance_m": 1317.0270711995156
+  },
+  {
+    "scenario": "library_via_stops",
+    "algorithm": "Astar_no_waypoints",
+    "repeat": 3,
+    "setup_ms": 27.152700116857886,
+    "search_ms": 6.798699963837862,
+    "total_ms": 33.95140008069575,
+    "states": 1077,
+    "distance_m": 1317.0270711995156
+  }
+]

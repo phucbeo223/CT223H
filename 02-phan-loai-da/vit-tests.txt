@@ -1,0 +1,57 @@
+train: 2 samples, 1 unique images, verified
+validation: 1 samples, 1 unique images, verified
+test: 1 samples, 1 unique images, verified
+train: 2 samples, 1 unique images, verified
+validation: 1 samples, 1 unique images, verified
+test: 1 samples, 1 unique images, verified
+test_restore_creates_exact_copies_and_is_repeatable (test_balanced_restore.BalancedRestoreTests.test_restore_creates_exact_copies_and_is_repeatable) ... ok
+test_restore_rejects_changed_manifest (test_balanced_restore.BalancedRestoreTests.test_restore_rejects_changed_manifest) ... ok
+test_restore_rejects_path_outside_dataset (test_balanced_restore.BalancedRestoreTests.test_restore_rejects_path_outside_dataset) ... ok
+test_command_help_is_forwarded_instead_of_starting_work (test_commands.CommandTests.test_command_help_is_forwarded_instead_of_starting_work) ... ok
+test_global_help_does_not_load_a_model_or_run_a_command (test_commands.CommandTests.test_global_help_does_not_load_a_model_or_run_a_command) ... ok
+test_training_options_are_forwarded_and_argv_is_restored (test_commands.CommandTests.test_training_options_are_forwarded_and_argv_is_restored) ... ok
+test_project_paths_still_point_to_repository_root (test_modular_training.ModularTrainingTests.test_project_paths_still_point_to_repository_root) ... ok
+Training DT: {'max_depth': 8, 'min_samples_leaf': 3}
+  validation Macro-F1=0.3902 (0.2s)
+Training kNN: {'n_neighbors': 3, 'weights': 'distance'}
+  validation Macro-F1=0.2714 (0.0s)
+Training SVM: {'C': 0.1, 'gamma': 'scale'}
+  validation Macro-F1=0.0248 (0.0s)
+Training ANN: {'hidden_layer_sizes': (128,), 'alpha': 0.0001}
+  validation Macro-F1=0.0000 (0.0s)
+test_search_then_test_preserves_selection_and_saved_predictions (test_modular_training.ModularTrainingTests.test_search_then_test_preserves_selection_and_saved_predictions) ... ok
+test_cached_features_cannot_silently_swap_image_order (test_pipeline.PipelineTests.test_cached_features_cannot_silently_swap_image_order) ... ok
+test_copied_source_cannot_cross_split_with_new_sample_id (test_pipeline.PipelineTests.test_copied_source_cannot_cross_split_with_new_sample_id) ... ok
+test_identical_file_hash_cannot_cross_split (test_pipeline.PipelineTests.test_identical_file_hash_cannot_cross_split) ... ok
+test_rejects_same_lesion_with_different_images (test_pipeline.PipelineTests.test_rejects_same_lesion_with_different_images) ... ok
+test_saved_classifiers_match_and_scaler_uses_train_only (test_pipeline.PipelineTests.test_saved_classifiers_match_and_scaler_uses_train_only) ... .venv\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:780: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (5) reached and the optimization hasn't converged yet.
+  warnings.warn(
+ok
+test_smoke_models_cannot_be_deployed_for_inference (test_pipeline.PipelineTests.test_smoke_models_cannot_be_deployed_for_inference) ... ok
+test_svm_probability_calibration_survives_manifest_roundtrip (test_pipeline.PipelineTests.test_svm_probability_calibration_survives_manifest_roundtrip) ... .venv\Lib\site-packages\sklearn\linear_model\_logistic.py:456: OptimizeWarning: Unknown solver options: iprint
+  opt_res = optimize.minimize(
+.venv\Lib\site-packages\sklearn\linear_model\_logistic.py:456: OptimizeWarning: Unknown solver options: iprint
+  opt_res = optimize.minimize(
+ok
+test_bad_data_is_reported_without_starting_training (test_retraining.JobTests.test_bad_data_is_reported_without_starting_training) ... ok
+test_cancel_terminates_worker_and_never_offers_it_as_completed_model (test_retraining.JobTests.test_cancel_terminates_worker_and_never_offers_it_as_completed_model) ... ok
+test_runs_in_subprocess_and_prevents_concurrent_jobs (test_retraining.JobTests.test_runs_in_subprocess_and_prevents_concurrent_jobs) ... ok
+test_incomplete_or_arbitrary_run_cannot_be_activated (test_retraining.SwitchingTests.test_incomplete_or_arbitrary_run_cannot_be_activated) ... ok
+test_switch_replaces_predictor_and_all_comparison_views (test_retraining.SwitchingTests.test_switch_replaces_predictor_and_all_comparison_views) ... ok
+test_append_preserves_held_out_rows_and_adds_only_to_train (test_retraining.UploadTests.test_append_preserves_held_out_rows_and_adds_only_to_train) ... ok
+test_append_rejects_held_out_image_even_after_renaming_and_relabeling_group (test_retraining.UploadTests.test_append_rejects_held_out_image_even_after_renaming_and_relabeling_group) ... ok
+test_folder_zip_deduplicates_and_splits_all_classes_without_leakage (test_retraining.UploadTests.test_folder_zip_deduplicates_and_splits_all_classes_without_leakage) ... ok
+test_multiple_loose_images_with_csv_are_supported (test_retraining.UploadTests.test_multiple_loose_images_with_csv_are_supported) ... ok
+test_patient_overlap_is_rejected_by_shared_split_validator (test_retraining.UploadTests.test_patient_overlap_is_rejected_by_shared_split_validator) ... ok
+test_patient_with_several_classes_is_kept_in_one_split (test_retraining.UploadTests.test_patient_with_several_classes_is_kept_in_one_split) ... ok
+test_rejects_conflicting_labels_for_identical_images (test_retraining.UploadTests.test_rejects_conflicting_labels_for_identical_images) ... ok
+test_rejects_corrupt_images (test_retraining.UploadTests.test_rejects_corrupt_images) ... ok
+test_rejects_zip_bomb_sizes_before_extracting (test_retraining.UploadTests.test_rejects_zip_bomb_sizes_before_extracting) ... ok
+test_rejects_zip_path_traversal_without_writing_outside_dataset (test_retraining.UploadTests.test_rejects_zip_path_traversal_without_writing_outside_dataset) ... ok
+test_requires_csv_for_loose_images (test_retraining.UploadTests.test_requires_csv_for_loose_images) ... ok
+test_small_dataset_gives_actionable_error_before_training (test_retraining.UploadTests.test_small_dataset_gives_actionable_error_before_training) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 6.578s
+
+OK

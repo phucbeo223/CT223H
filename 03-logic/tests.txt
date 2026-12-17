@@ -1,0 +1,617 @@
+03\CS221_HW7_Logic\grader.py:9: UserWarning: Note that you are not using python 3.12. Your code may not work in gradescope.
+  warnings.warn(
+========== START GRADING
+----- START PART 1a: Test formula 1a implementation
+You matched the 7 models
+Example model: {'California', 'Summer'}
+----- END PART 1a [took 0:00:00.001218 (max allowed 5 seconds), 2/2 points]
+
+----- START PART 1b: Test formula 1b implementation
+You matched the 4 models
+Example model: set()
+----- END PART 1b [took 0:00:00.001278 (max allowed 5 seconds), 2/2 points]
+
+----- START PART 1c: Test formula 1c implementation
+You matched the 2 models
+Example model: {'Day'}
+----- END PART 1c [took 0:00:00.001268 (max allowed 5 seconds), 2/2 points]
+
+----- START PART 2a: Test formula 2a implementation
+You matched the 343 models
+Example model: {'Parent(o3,o1)', 'Parent(o1,o3)', 'Parent(o3,o2)', 'Person(o1)', 'Parent(o1,o2)', 'Person(o2)', 'Parent(o2,o1)'}
+----- END PART 2a [took 0:00:00.012852 (max allowed 5 seconds), 2/2 points]
+
+----- START PART 2b: Test formula 2b implementation
+You matched the 169 models
+Example model: {'Person(o2)', 'Person(o1)', 'Child(o2,o3)'}
+----- END PART 2b [took 0:00:00.008778 (max allowed 5 seconds), 2/2 points]
+
+----- START PART 2c: Test formula 2c implementation
+You matched the 4096 models
+Example model: {'Male(o3)', 'Male(o2)', 'Parent(o3,o1)', 'Parent(o2,o1)'}
+----- END PART 2c [took 0:00:00.395447 (max allowed 5 seconds), 2/2 points]
+
+----- START PART 2d: Test formula 2d implementation
+You matched the 4096 models
+Example model: {'Child(o1,o3)', 'Child(o3,o3)', 'Granddaughter(o3,o1)', 'Granddaughter(o1,o1)', 'Female(o1)', 'Child(o3,o1)'}
+----- END PART 2d [took 0:00:01.151094 (max allowed 5 seconds), 2/2 points]
+
+----- START PART 3a-0: test implementation of statement 0 for 3a
+----- END PART 3a-0 [took 0:00:00.000012 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 3a-1: test implementation of statement 1 for 3a
+----- END PART 3a-1 [took 0:00:00.000008 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 3a-2: test implementation of statement 2 for 3a
+----- END PART 3a-2 [took 0:00:00.000004 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 3a-3: test implementation of statement 3 for 3a
+----- END PART 3a-3 [took 0:00:00.000004 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 3a-4: test implementation of statement 4 for 3a
+----- END PART 3a-4 [took 0:00:00.000005 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 3a-5: test implementation of statement 5 for 3a
+----- END PART 3a-5 [took 0:00:00.000004 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 3a-all: test implementation of all for 3a
+You matched the 1 models
+Example model: {'CrashedServer(mark)', 'TellTruth(susan)'}
+----- END PART 3a-all [took 0:00:00.005728 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 3a-run: test implementation of run for 3a
+>>>>> I learned something.
+Query: TELL[And(Implies(TellTruth(mark),Not(CrashedServer(mark))),Implies(Not(CrashedServer(mark)),TellTruth(mark))), standardized: ['And(Implies(TellTruth(mark),Not(CrashedServer(mark))),Implies(Not(CrashedServer(mark)),TellTruth(mark)))']]
+An example of a model where query is TRUE:
+('*', 'CrashedServer(mark)', '=', 'True')
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[And(Implies(TellTruth(john),CrashedServer(nicole)),Implies(CrashedServer(nicole),TellTruth(john))), standardized: ['And(Implies(TellTruth(john),CrashedServer(nicole)),Implies(CrashedServer(nicole),TellTruth(john)))']]
+An example of a model where query is TRUE:
+('*', 'CrashedServer(mark)', '=', 'True')
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'CrashedServer(mark)', '=', 'True')
+('*', 'CrashedServer(nicole)', '=', 'True')
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[And(Implies(TellTruth(nicole),And(Not(CrashedServer(nicole)),CrashedServer(susan))),Implies(And(Not(CrashedServer(nicole)),CrashedServer(susan)),TellTruth(nicole))), standardized: ['And(Implies(TellTruth(nicole),And(Not(CrashedServer(nicole)),CrashedServer(susan))),Implies(And(Not(CrashedServer(nicole)),CrashedServer(susan)),TellTruth(nicole)))']]
+An example of a model where query is TRUE:
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', 'TellTruth(mark)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'CrashedServer(mark)', '=', 'True')
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', 'TellTruth(nicole)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[And(Implies(TellTruth(susan),Not(TellTruth(nicole))),Implies(Not(TellTruth(nicole)),TellTruth(susan))), standardized: ['And(Implies(TellTruth(susan),Not(TellTruth(nicole))),Implies(Not(TellTruth(nicole)),TellTruth(susan)))']]
+An example of a model where query is TRUE:
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', 'TellTruth(mark)', '=', 'True')
+('*', 'TellTruth(susan)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', 'TellTruth(mark)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[Exists($x,Forall($y,And(Implies(TellTruth($y),Equals($y,$x)),Implies(Equals($y,$x),TellTruth($y))))), standardized: ['Exists($x,Forall($y,And(Implies(TellTruth($y),Equals($y,$x)),Implies(Equals($y,$x),TellTruth($y)))))']]
+An example of a model where query is TRUE:
+('*', 'CrashedServer(mark)', '=', 'True')
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', 'TellTruth(susan)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', 'TellTruth(mark)', '=', 'True')
+('*', 'TellTruth(susan)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[Exists($x,Forall($y,And(Implies(CrashedServer($y),Equals($y,$x)),Implies(Equals($y,$x),CrashedServer($y))))), standardized: ['Exists($x,Forall($y,And(Implies(CrashedServer($y),Equals($y,$x)),Implies(Equals($y,$x),CrashedServer($y)))))']]
+An example of a model where query is TRUE:
+('*', 'CrashedServer(mark)', '=', 'True')
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', 'TellTruth(susan)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'CrashedServer(john)', '=', 'True')
+('*', 'CrashedServer(mark)', '=', 'True')
+('*', 'Object(john)', '=', 'True')
+('*', 'Object(mark)', '=', 'True')
+('*', 'Object(nicole)', '=', 'True')
+('*', 'Object(susan)', '=', 'True')
+('*', 'TellTruth(susan)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+Yes: ['mark']
+Maybe: []
+No: ['susan', 'john', 'nicole']
+----- END PART 3a-run [took 0:00:00.400503 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 4a-0: test implementation of statement 0 for 4a
+----- END PART 4a-0 [took 0:00:00.000018 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 4a-1: test implementation of statement 1 for 4a
+----- END PART 4a-1 [took 0:00:00.000010 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 4a-2: test implementation of statement 2 for 4a
+----- END PART 4a-2 [took 0:00:00.000007 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 4a-3: test implementation of statement 3 for 4a
+----- END PART 4a-3 [took 0:00:00.000007 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 4a-4: test implementation of statement 4 for 4a
+----- END PART 4a-4 [took 0:00:00.000007 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 4a-5: test implementation of statement 5 for 4a
+----- END PART 4a-5 [took 0:00:00.000009 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 4a-all: test implementation of all for 4a
+You matched the 36 models
+Example model: {'Odd(o3)', 'Larger(o2,o2)', 'Even(o2)', 'Successor(o2,o1)', 'Larger(o2,o1)', 'Odd(o1)', 'Successor(o1,o2)', 'Successor(o3,o2)', 'Larger(o2,o3)', 'Larger(o1,o3)', 'Larger(o1,o2)', 'Larger(o1,o1)'}
+----- END PART 4a-all [took 0:00:00.408873 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 4a-run: test implementation of run for 4a
+>>>>> I learned something.
+Query: TELL[Forall($x,Exists($y,And(Not(Equals($x,$y)),Forall($z,And(Implies(Successor($x,$z),Equals($z,$y)),Implies(Equals($z,$y),Successor($x,$z))))))), standardized: ['Forall($x,Exists($y,And(Not(Equals($x,$y)),Forall($z,And(Implies(Successor($x,$z),Equals($z,$y)),Implies(Equals($z,$y),Successor($x,$z)))))))']]
+An example of a model where query is TRUE:
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Successor(o1,o3)', '=', 'True')
+('*', 'Successor(o2,o1)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[Forall($x,And(Or(Even($x),Odd($x)),Not(And(Even($x),Odd($x))))), standardized: ['Forall($x,And(Or(Even($x),Odd($x)),Not(And(Even($x),Odd($x)))))']]
+An example of a model where query is TRUE:
+('*', 'Even(o1)', '=', 'True')
+('*', 'Even(o3)', '=', 'True')
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Odd(o2)', '=', 'True')
+('*', 'Successor(o1,o3)', '=', 'True')
+('*', 'Successor(o2,o1)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Successor(o1,o3)', '=', 'True')
+('*', 'Successor(o2,o1)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[Forall($x,Forall($y,Implies(And(Even($x),Successor($x,$y)),Odd($y)))), standardized: ['Forall($x,Forall($y,Implies(And(Even($x),Successor($x,$y)),Odd($y))))']]
+An example of a model where query is TRUE:
+('*', 'Even(o1)', '=', 'True')
+('*', 'Even(o3)', '=', 'True')
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Odd(o2)', '=', 'True')
+('*', 'Successor(o1,o2)', '=', 'True')
+('*', 'Successor(o2,o1)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'Even(o1)', '=', 'True')
+('*', 'Even(o3)', '=', 'True')
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Odd(o2)', '=', 'True')
+('*', 'Successor(o1,o3)', '=', 'True')
+('*', 'Successor(o2,o1)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[Forall($x,Forall($y,Implies(And(Odd($x),Successor($x,$y)),Even($y)))), standardized: ['Forall($x,Forall($y,Implies(And(Odd($x),Successor($x,$y)),Even($y))))']]
+An example of a model where query is TRUE:
+('*', 'Even(o1)', '=', 'True')
+('*', 'Even(o3)', '=', 'True')
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Odd(o2)', '=', 'True')
+('*', 'Successor(o1,o2)', '=', 'True')
+('*', 'Successor(o2,o1)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'Even(o3)', '=', 'True')
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Odd(o1)', '=', 'True')
+('*', 'Odd(o2)', '=', 'True')
+('*', 'Successor(o1,o3)', '=', 'True')
+('*', 'Successor(o2,o1)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[Forall($x,Forall($y,Implies(Successor($x,$y),Larger($y,$x)))), standardized: ['Forall($x,Forall($y,Implies(Successor($x,$y),Larger($y,$x))))']]
+An example of a model where query is TRUE:
+('*', 'Even(o3)', '=', 'True')
+('*', 'Larger(o2,o3)', '=', 'True')
+('*', 'Larger(o3,o1)', '=', 'True')
+('*', 'Larger(o3,o2)', '=', 'True')
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Odd(o1)', '=', 'True')
+('*', 'Odd(o2)', '=', 'True')
+('*', 'Successor(o1,o3)', '=', 'True')
+('*', 'Successor(o2,o3)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'Even(o3)', '=', 'True')
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Odd(o1)', '=', 'True')
+('*', 'Odd(o2)', '=', 'True')
+('*', 'Successor(o1,o3)', '=', 'True')
+('*', 'Successor(o2,o3)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> I learned something.
+Query: TELL[Forall($x,Forall($y,Forall($z,Implies(And(Larger($x,$y),Larger($y,$z)),Larger($x,$z))))), standardized: ['Forall($x,Forall($y,Forall($z,Implies(And(Larger($x,$y),Larger($y,$z)),Larger($x,$z)))))']]
+An example of a model where query is TRUE:
+('*', 'Even(o1)', '=', 'True')
+('*', 'Even(o3)', '=', 'True')
+('*', 'Larger(o1,o1)', '=', 'True')
+('*', 'Larger(o1,o2)', '=', 'True')
+('*', 'Larger(o1,o3)', '=', 'True')
+('*', 'Larger(o2,o1)', '=', 'True')
+('*', 'Larger(o2,o2)', '=', 'True')
+('*', 'Larger(o2,o3)', '=', 'True')
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Odd(o2)', '=', 'True')
+('*', 'Successor(o1,o2)', '=', 'True')
+('*', 'Successor(o2,o1)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+An example of a model where query is FALSE:
+('*', 'Even(o3)', '=', 'True')
+('*', 'Larger(o2,o3)', '=', 'True')
+('*', 'Larger(o3,o1)', '=', 'True')
+('*', 'Larger(o3,o2)', '=', 'True')
+('*', 'Object(o1)', '=', 'True')
+('*', 'Object(o2)', '=', 'True')
+('*', 'Object(o3)', '=', 'True')
+('*', 'Odd(o1)', '=', 'True')
+('*', 'Odd(o2)', '=', 'True')
+('*', 'Successor(o1,o3)', '=', 'True')
+('*', 'Successor(o2,o3)', '=', 'True')
+('*', 'Successor(o3,o2)', '=', 'True')
+('*', '(other atoms if any)', '=', 'False')
+>>>>> Yes.
+Query: ASK[Forall($x,Exists($y,And(Even($y),Larger($y,$x)))), standardized: ['Forall($x,Exists($y,And(Even($y),Larger($y,$x))))']]
+----- END PART 4a-run [took 0:00:00.797185 (max allowed 10000 seconds), 1/1 points]
+
+----- START PART 5a-1 (extra credit): Check basic behavior of rule
+
+('>>>', 'Every person likes some cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B13BE00>)
+('The parser returns:', ('tell', Forall($x,Implies(Person($x),Exists($y,And(Cat($y),Likes($x,$y)))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Every cat is a mammal.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B1E2C10>)
+('The parser returns:', ('tell', Forall($x,Implies(Cat($x),Mammal($x)))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Every person likes some mammal?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B1E2990>)
+('The parser returns:', ('ask', Forall($x,Implies(Person($x),Exists($y,And(Mammal($y),Likes($x,$y)))))))
+('Knowledge base returns:', Yes.)
+----- END PART 5a-1 [took 0:00:01.398527 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5a-2 (extra credit): Check basic behavior of rule
+
+('>>>', 'Every person likes some cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B16C770>)
+('The parser returns:', ('tell', Forall($x,Implies(Person($x),Exists($y,And(Cat($y),Likes($x,$y)))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Every tabby is a cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B16F490>)
+('The parser returns:', ('tell', Forall($x,Implies(Tabby($x),Cat($x)))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Every person likes some tabby?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B151A30>)
+('The parser returns:', ('ask', Forall($x,Implies(Person($x),Exists($y,And(Tabby($y),Likes($x,$y)))))))
+('Knowledge base returns:', I don't know.)
+----- END PART 5a-2 [took 0:00:00.080142 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5a-3 (extra credit): Check basic behavior of rule
+
+('>>>', 'Every person likes some cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B0D5AE0>)
+('The parser returns:', ('tell', Forall($x,Implies(Person($x),Exists($y,And(Cat($y),Likes($x,$y)))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Every person is a mammal.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B0D5AE0>)
+('The parser returns:', ('tell', Forall($x,Implies(Person($x),Mammal($x)))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Every mammal likes some cat?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5BB44650>)
+('The parser returns:', ('ask', Forall($x,Implies(Mammal($x),Exists($y,And(Cat($y),Likes($x,$y)))))))
+('Knowledge base returns:', I don't know.)
+----- END PART 5a-3 [took 0:00:00.218325 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5a-4 (extra credit): Check basic behavior of rule
+
+('>>>', 'Every person likes some cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5BB44350>)
+('The parser returns:', ('tell', Forall($x,Implies(Person($x),Exists($y,And(Cat($y),Likes($x,$y)))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Garfield is a cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B1C96D0>)
+('The parser returns:', ('tell', Cat(garfield)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon is a person.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B1C96D0>)
+('The parser returns:', ('tell', Person(jon)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon likes Garfield?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B315E10>)
+('The parser returns:', ('ask', Likes(jon,garfield)))
+('Knowledge base returns:', I don't know.)
+----- END PART 5a-4 [took 0:00:00.037693 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5a-5 (extra credit): Check basic behavior of rule
+
+('>>>', 'Every person likes some cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B2D0050>)
+('The parser returns:', ('tell', Forall($x,Implies(Person($x),Exists($y,And(Cat($y),Likes($x,$y)))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Every tabby is a cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3DCBB0>)
+('The parser returns:', ('tell', Forall($x,Implies(Tabby($x),Cat($x)))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Garfield is a tabby.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B90DB50>)
+('The parser returns:', ('tell', Tabby(garfield)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon is a person.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B281850>)
+('The parser returns:', ('tell', Person(jon)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon likes Garfield?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B39E360>)
+('The parser returns:', ('ask', Likes(jon,garfield)))
+('Knowledge base returns:', I don't know.)
+
+('>>>', 'Every person likes some tabby?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B59B800>)
+('The parser returns:', ('ask', Forall($x,Implies(Person($x),Exists($y,And(Tabby($y),Likes($x,$y)))))))
+('Knowledge base returns:', I don't know.)
+----- END PART 5a-5 [took 0:00:00.115143 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5b-1 (extra credit): Check basic behavior of rule
+
+('>>>', 'There is some cat that every person likes.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3E6C10>)
+('The parser returns:', ('tell', Exists($y,And(Cat($y),Forall($x,Implies(Person($x),Likes($x,$y)))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Every cat is a mammal.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3E6C10>)
+('The parser returns:', ('tell', Forall($x,Implies(Cat($x),Mammal($x)))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'There is some mammal that every person likes?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3E2960>)
+('The parser returns:', ('ask', Exists($y,And(Mammal($y),Forall($x,Implies(Person($x),Likes($x,$y)))))))
+('Knowledge base returns:', Yes.)
+----- END PART 5b-1 [took 0:00:03.235721 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5b-2 (extra credit): Check basic behavior of rule
+
+('>>>', 'There is some cat that every person likes.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B4B70D0>)
+('The parser returns:', ('tell', Exists($y,And(Cat($y),Forall($x,Implies(Person($x),Likes($x,$y)))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon is a person.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B4B6DD0>)
+('The parser returns:', ('tell', Person(jon)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon likes some cat?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3D7310>)
+('The parser returns:', ('ask', Exists($y,And(Cat($y),Likes(jon,$y)))))
+('Knowledge base returns:', Yes.)
+----- END PART 5b-2 [took 0:00:00.176258 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5b-3 (extra credit): Check basic behavior of rule
+
+('>>>', 'There is some cat that every person likes.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3D6AC0>)
+('The parser returns:', ('tell', Exists($y,And(Cat($y),Forall($x,Implies(Person($x),Likes($x,$y)))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Garfield is a cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3D3770>)
+('The parser returns:', ('tell', Cat(garfield)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon is a person.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B355DF0>)
+('The parser returns:', ('tell', Person(jon)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon likes Garfield?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3C0C50>)
+('The parser returns:', ('ask', Likes(jon,garfield)))
+('Knowledge base returns:', I don't know.)
+----- END PART 5b-3 [took 0:00:00.039675 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5c-1 (extra credit): Check basic behavior of rule
+
+('>>>', 'If a person likes a cat then the former feeds the latter.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3B16D0>)
+('The parser returns:', ('tell', Forall($x,Forall($y,Implies(And(And(Person($x),Cat($y)),Likes($x,$y)),Feeds($x,$y))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon is a person.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B355D30>)
+('The parser returns:', ('tell', Person(jon)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon likes Garfield.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B390C50>)
+('The parser returns:', ('tell', Likes(jon,garfield)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon feeds Garfield?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B372F90>)
+('The parser returns:', ('ask', Feeds(jon,garfield)))
+('Knowledge base returns:', I don't know.)
+----- END PART 5c-1 [took 0:00:00.186162 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5c-2 (extra credit): Check basic behavior of rule
+
+('>>>', 'If a person likes a cat then the former feeds the latter.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B3B0AD0>)
+('The parser returns:', ('tell', Forall($x,Forall($y,Implies(And(And(Person($x),Cat($y)),Likes($x,$y)),Feeds($x,$y))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon is a person.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B903A70>)
+('The parser returns:', ('tell', Person(jon)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon likes Garfield.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B2A0590>)
+('The parser returns:', ('tell', Likes(jon,garfield)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Garfield is a cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B2A07D0>)
+('The parser returns:', ('tell', Cat(garfield)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon feeds Garfield?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B205190>)
+('The parser returns:', ('ask', Feeds(jon,garfield)))
+('Knowledge base returns:', Yes.)
+----- END PART 5c-2 [took 0:00:00.190652 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5c-3 (extra credit): Check basic behavior of rule
+
+('>>>', 'If a person likes a cat then the former feeds the latter.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B206F30>)
+('The parser returns:', ('tell', Forall($x,Forall($y,Implies(And(And(Person($x),Cat($y)),Likes($x,$y)),Feeds($x,$y))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon likes Garfield.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B57A6F0>)
+('The parser returns:', ('tell', Likes(jon,garfield)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Garfield is a cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B579D90>)
+('The parser returns:', ('tell', Cat(garfield)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon feeds Garfield?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B397D70>)
+('The parser returns:', ('ask', Feeds(jon,garfield)))
+('Knowledge base returns:', I don't know.)
+----- END PART 5c-3 [took 0:00:00.172528 (max allowed 60 seconds), 0.5/0.5 points]
+
+----- START PART 5c-4 (extra credit): Check basic behavior of rule
+
+('>>>', 'If a person likes a cat then the former feeds the latter.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B205910>)
+('The parser returns:', ('tell', Forall($x,Forall($y,Implies(And(And(Person($x),Cat($y)),Likes($x,$y)),Feeds($x,$y))))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon is a person.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B207950>)
+('The parser returns:', ('tell', Person(jon)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon likes some cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B2055B0>)
+('The parser returns:', ('tell', Exists($y,And(Cat($y),Likes(jon,$y)))))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Garfield is a cat.')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B204B30>)
+('The parser returns:', ('tell', Cat(garfield)))
+('Knowledge base returns:', I learned something.)
+
+('>>>', 'Jon feeds Garfield?')
+('Utterance:', <nlparser.Utterance object at 0x0000029A5B2FAE70>)
+('The parser returns:', ('ask', Feeds(jon,garfield)))
+('Knowledge base returns:', I don't know.)
+----- END PART 5c-4 [took 0:00:00.222266 (max allowed 60 seconds), 0.5/0.5 points]
+
+Note that the hidden test cases do not check for correctness.
+They are provided for you to verify that the functions do not crash and run within the time limit.
+Points for these parts not assigned by the grader (indicated by "--").
+========== END GRADING [30/30 points + 6.0/6.0 extra credit]
